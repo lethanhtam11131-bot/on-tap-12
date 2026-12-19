@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập & Thi Thử Lớp 12 - KTCK1 (2026-2027)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Bio notation superscript styling */
+        sup {
+            font-size: 0.75em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            top: -0.4em;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Ôn Thi Lớp 12</h1>
+                    <p class="text-xs text-slate-500 font-medium hidden sm:block">Đề cương KTCK1 (2026 - 2027)</p>
+                </div>
+            </div>
+
+            <!-- Subject Quick Nav (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="selectSubject('sinh')" id="nav-sinh" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Sinh học 12</button>
+                <button onclick="selectSubject('su')" id="nav-su" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Lịch sử 12</button>
+                <button onclick="selectSubject('gdkt')" id="nav-gdkt" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">GDKT&PL 12</button>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button onclick="goHome()" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors flex items-center gap-1.5">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- VIEW 1: HOME (SUBJECT SELECTION) -->
+        <section id="view-home" class="fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto py-4 sm:py-8">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mb-4">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Dữ liệu đầy đủ 100% từ 3 đề cương
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Hệ thống luyện tập &amp; thi thử <span class="text-indigo-600">Lớp 12</span>
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Chọn môn học bên dưới để bắt đầu ôn tập tức thì hoặc làm bài thi thử có đếm ngược và chấm điểm chuẩn thang 10.
+                </p>
+            </div>
+
+            <!-- Subject Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Sinh hoc -->
+                <div onclick="selectSubject('sinh')" class="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-emerald-400 shadow-sm hover:shadow-xl hover:shadow-emerald-100/50 transition-all cursor-pointer flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="dna" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Sinh học 12</h3>
+                    <p class="text-sm text-slate-600 mb-4 flex-1">
+                        Ôn tập di truyền học NST, đột biến cấu trúc & số lượng, quy luật Mendel, liên kết & hoán vị gene.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700">101 câu trắc nghiệm</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Ký hiệu chuẩn</span>
+                    </div>
+                    <div class="flex items-center justify-between text-emerald-600 font-semibold text-sm pt-4 border-t border-slate-100">
+                        <span>Vào ôn tập ngay</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Lich su -->
+                <div onclick="selectSubject('su')" class="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl hover:shadow-amber-100/50 transition-all cursor-pointer flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="landmark" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Lịch sử 12</h3>
+                    <p class="text-sm text-slate-600 mb-4 flex-1">
+                        Chủ đề Cộng đồng ASEAN và Cách mạng tháng Tám năm 1945 (nguyên nhân, diễn biến, ý nghĩa).
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-50 text-amber-700">35 câu trắc nghiệm</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Lý thuyết trọng tâm</span>
+                    </div>
+                    <div class="flex items-center justify-between text-amber-600 font-semibold text-sm pt-4 border-t border-slate-100">
+                        <span>Vào ôn tập ngay</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- GDKT&PL -->
+                <div onclick="selectSubject('gdkt')" class="group bg-white rounded-2xl p-6 border border-slate-200 hover:border-blue-400 shadow-sm hover:shadow-xl hover:shadow-blue-100/50 transition-all cursor-pointer flex flex-col">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="scale" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">GDKT&amp;PL 12</h3>
+                    <p class="text-sm text-slate-600 mb-4 flex-1">
+                        Tăng trưởng & phát triển kinh tế, bảo hiểm, an sinh xã hội, trách nhiệm xã hội và lập kế hoạch kinh doanh.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700">30 câu A/B/C/D</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-50 text-purple-700">8 câu Đúng/Sai</span>
+                    </div>
+                    <div class="flex items-center justify-between text-blue-600 font-semibold text-sm pt-4 border-t border-slate-100">
+                        <span>Vào ôn tập ngay</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features summary -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="zap" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 text-sm">Luyện tập tức thì</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Chọn đáp án biết ngay Đúng/Sai, lọc lại câu làm sai dễ dàng.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="timer" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 text-sm">Thi thử đếm ngược</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Mô phỏng phòng thi thật, tự động nộp khi hết thời gian.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-purple-50 text-purple-600"><i data-lucide="check-square" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 text-sm">Chuẩn điểm Bộ GD&ĐT</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Đúng/Sai tính điểm: 1ý=0.1, 2ý=0.25, 3ý=0.5, 4ý=1.0đ.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 rounded-lg bg-teal-50 text-teal-600"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 text-sm">Tương thích mọi thiết bị</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Tối ưu trải nghiệm mượt mà trên điện thoại và máy tính.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: SUBJECT CONFIGURATION -->
+        <section id="view-config" class="hidden fade-in max-w-3xl mx-auto">
+            <button onclick="goHome()" class="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> Quay lại trang chủ
+            </button>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div id="config-header" class="p-6 sm:p-8 text-white bg-gradient-to-r from-indigo-600 to-blue-600">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span id="config-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/20">Môn học</span>
+                    </div>
+                    <h2 id="config-title" class="text-2xl sm:text-3xl font-extrabold">Tên môn học</h2>
+                    <p id="config-subtitle" class="text-white/90 text-sm mt-1">Mô tả số lượng câu hỏi</p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Select Mode -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-900 mb-3">1. Chọn chế độ làm bài</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="setMode('practice')" id="btn-mode-practice" class="p-4 rounded-xl border-2 text-left transition-all border-indigo-600 bg-indigo-50/50">
+                                <div class="flex items-center gap-2 font-bold text-indigo-700 mb-1">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i> Luyện trắc nghiệm
+                                </div>
+                                <p class="text-xs text-slate-600">Đếm giờ tăng dần, chọn biết ngay đáp án Đúng/Sai, có thể lọc câu sai.</p>
+                            </button>
+                            <button onclick="setMode('exam')" id="btn-mode-exam" class="p-4 rounded-xl border-2 text-left transition-all border-slate-200 hover:border-slate-300">
+                                <div class="flex items-center gap-2 font-bold text-slate-800 mb-1">
+                                    <i data-lucide="file-check-2" class="w-5 h-5"></i> Luyện thi thử
+                                </div>
+                                <p class="text-xs text-slate-600">Đồng hồ đếm ngược, nộp bài mới chấm điểm tổng (thang điểm 10).</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- GDKT&PL Part Selection -->
+                    <div id="config-gdkt-parts" class="hidden">
+                        <label class="block text-sm font-bold text-slate-900 mb-3">2. Chọn phần muốn làm (GDKT&amp;PL)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="setPart('all')" id="btn-part-all" class="part-btn p-3 rounded-xl border-2 text-sm font-semibold transition-all border-indigo-600 bg-indigo-50 text-indigo-700">
+                                Cả 2 phần (38 câu)
+                            </button>
+                            <button onclick="setPart('p1')" id="btn-part-p1" class="part-btn p-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 text-slate-700">
+                                Phần I: A/B/C/D (30)
+                            </button>
+                            <button onclick="setPart('p2')" id="btn-part-p2" class="part-btn p-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 text-slate-700">
+                                Phần II: Đúng/Sai (8)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Exam Options -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div id="config-count-wrapper">
+                            <label class="block text-sm font-bold text-slate-900 mb-2">Số lượng câu hỏi</label>
+                            <select id="select-count" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="all">Làm toàn bộ đề</option>
+                            </select>
+                        </div>
+
+                        <div id="config-time-wrapper" class="hidden">
+                            <label class="block text-sm font-bold text-slate-900 mb-2">Thời gian làm bài (phút)</label>
+                            <select id="select-time" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="15">15 phút</option>
+                                <option value="30">30 phút</option>
+                                <option value="45" selected>45 phút</option>
+                                <option value="50">50 phút</option>
+                                <option value="60">60 phút</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Shuffle toggle -->
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Xáo trộn thứ tự câu hỏi</div>
+                            <div class="text-xs text-slate-500">Giúp ghi nhớ kiến thức tốt hơn thay vì học vẹt theo số thứ tự</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="toggle-shuffle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+                    </div>
+
+                    <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play" class="w-5 h-5 fill-current"></i> Bắt đầu làm bài
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: QUIZ INTERFACE -->
+        <section id="view-quiz" class="hidden fade-in">
+            <!-- Top Quiz Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="confirmExitQuiz()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors" title="Thoát">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 id="quiz-subject-name" class="font-bold text-slate-900 text-sm sm:text-base">Môn học</h2>
+                            <span id="quiz-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Luyện tập</span>
+                        </div>
+                        <p id="quiz-progress-text" class="text-xs text-slate-500 font-medium">Đã làm: 0 / 0 câu</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Timer -->
+                    <div id="quiz-timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-mono font-bold text-sm sm:text-base">
+                        <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+                        <span id="quiz-timer">00:00</span>
+                    </div>
+
+                    <!-- Filter Wrong (Practice Mode) -->
+                    <button id="btn-filter-wrong" onclick="toggleFilterWrong()" class="hidden px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs sm:text-sm font-semibold hover:bg-rose-100 transition-colors flex items-center gap-1">
+                        <i data-lucide="filter" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Câu sai</span>
+                    </button>
+
+                    <!-- Submit Button -->
+                    <button onclick="submitQuiz()" id="btn-submit-quiz" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                        Nộp bài
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Quiz Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Left: Question Card -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div id="question-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between gap-3">
+                        <button onclick="prevQuestion()" id="btn-prev" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 disabled:opacity-40">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i> Câu trước
+                        </button>
+                        <button onclick="toggleMobilePalette()" class="lg:hidden px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-1.5">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i> Danh sách
+                        </button>
+                        <button onclick="nextQuestion()" id="btn-next" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-40">
+                            Câu tiếp <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Question Palette (Desktop) -->
+                <aside class="hidden lg:block lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-900 text-sm">Bảng câu hỏi</h3>
+                        <span id="palette-count" class="text-xs font-semibold text-slate-500">0 câu</span>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-indigo-600"></span> Đã làm</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai</span>
+                    </div>
+                    <div id="question-palette" class="grid grid-cols-5 gap-2 max-h-[60vh] overflow-y-auto pr-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- VIEW 4: RESULT SUMMARY -->
+        <section id="view-result" class="hidden fade-in max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 p-8 text-center text-white">
+                    <p class="text-sm font-semibold uppercase tracking-wider text-white/80 mb-2">Kết quả bài làm</p>
+                    <div id="result-score" class="text-5xl sm:text-6xl font-black mb-2">0.00</div>
+                    <p id="result-score-sub" class="text-sm sm:text-base text-white/90">Thang điểm 10</p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-slate-50 rounded-xl p-4 text-center border border-slate-100">
+                            <div id="res-total" class="text-2xl font-bold text-slate-900">0</div>
+                            <div class="text-xs text-slate-500 font-medium mt-1">Tổng số câu</div>
+                        </div>
+                        <div class="bg-emerald-50 rounded-xl p-4 text-center border border-emerald-100">
+                            <div id="res-correct" class="text-2xl font-bold text-emerald-600">0</div>
+                            <div class="text-xs text-emerald-700 font-medium mt-1">Câu đúng (hoàn toàn)</div>
+                        </div>
+                        <div class="bg-rose-50 rounded-xl p-4 text-center border border-rose-100">
+                            <div id="res-wrong" class="text-2xl font-bold text-rose-600">0</div>
+                            <div class="text-xs text-rose-700 font-medium mt-1">Câu sai / Chưa trọn vẹn</div>
+                        </div>
+                        <div class="bg-indigo-50 rounded-xl p-4 text-center border border-indigo-100">
+                            <div id="res-time" class="text-2xl font-bold text-indigo-600">00:00</div>
+                            <div class="text-xs text-indigo-700 font-medium mt-1">Thời gian làm bài</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <button onclick="reviewQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors flex items-center gap-2">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Xem lại chi tiết đáp án
+                        </button>
+                        <button onclick="retryQuiz()" class="px-6 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm transition-colors flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Làm lại bài này
+                        </button>
+                        <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                            Về trang chủ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Palette Drawer -->
+    <div id="mobile-palette-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end lg:hidden">
+        <div class="bg-white w-full rounded-t-3xl p-5 max-h-[80vh] flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-slate-900">Bảng câu hỏi</h3>
+                <button onclick="toggleMobilePalette()" class="p-2 rounded-lg hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="mobile-question-palette" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto pb-4">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal (No alert/confirm) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mb-6"></p>
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Hủy</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // FULL QUESTION BANKS (100% EXACT FROM PROVIDED DOCUMENTS)
+    // =========================================================================
+
+    const SINH_DATA = [
+        { id: "1", type: "mcq", q: "Thành phần cấu tạo chủ yếu của nhiễm sắc thể ở sinh vật nhân thực là:", opts: { A: "RNA mạch đơn và protein histon.", B: "RNA mạch kép và protein histon.", C: "DNA mạch đơn và protein histon.", D: "DNA mạch kép và protein histon." }, ans: "D" },
+        { id: "2", type: "mcq", q: "Đơn vị cấu trúc cơ bản của nhiễm sắc thể ở sinh vật nhân thực là:", opts: { A: "Protein histon.", B: "Amino acid.", C: "Nucleotide.", D: "Nucleosome." }, ans: "D" },
+        { id: "3", type: "mcq", q: "Khi nói về nhiễm sắc thể ở tế bào nhân thực, phát biểu nào sau đây là đúng?", opts: { A: "Nhiễm sắc thể là vật chất di truyền ở cấp độ phân tử.", B: "Thành phần hoá học chủ yếu của nhiễm sắc thể là RNA và protein.", C: "Đơn vị cấu trúc cơ bản của nhiễm sắc thể là nucleotide.", D: "Cấu trúc cuộn xoắn nhiều bậc đảm bảo cho sự phân li, tổ hợp các nhiễm sắc thể trong quá trình phân bào." }, ans: "D" },
+        { id: "4", type: "mcq", q: "Khi nói về nhiễm sắc thể ở tế bào nhân thực, phát biểu nào sau đây là không đúng?", opts: { A: "Nhiễm sắc thể là vật chất di truyền ở cấp độ tế bào.", B: "Thành phần hoá học chủ yếu của nhiễm sắc thể là DNA và protein.", C: "Đơn vị cấu trúc cơ bản của nhiễm sắc thể là nucleosome.", D: "Cấu trúc cuộn xoắn nhiều bậc tạo điều kiện cho sự nhân đôi nhiễm sắc thể." }, ans: "D" },
+        { id: "5", type: "mcq", q: "Bộ NST đặc trưng cho loài sinh sản hữu tính được duy trì ổn định qua các thế hệ bằng sự kết hợp giữa các cơ chế:", opts: { A: "nguyên phân, giảm phân và thụ tinh.", B: "giảm phân và thụ tinh.", C: "nguyên phân và giảm phân.", D: "nguyên phân và thụ tinh." }, ans: "A" },
+        { id: "6", type: "mcq", q: "Phát biểu nào sau đây là không đúng khi nói về cấu trúc siêu hiển vi của NST ở kì trung gian?", opts: { A: "Mỗi NST là một chuỗi nucleosome. Mỗi nucleosome gồm 8 phân tử protein histone thuộc 4 loại khác nhau, bên ngoài quấn quanh bởi một đoạn DNA gồm 146 cặp nucleotide.", B: "Vùng nguyên nhiễm sắc là vùng có các nucleosome nằm cách xa nhau, thường chứa các gene đang hoạt động.", C: "Vùng dị nhiễm sắc là vùng có các nucleosome nằm sát nhau, vùng này hoặc không chứa gene hoặc chứa các gene bị bất hoạt.", D: "Vùng nguyên nhiễm sắc là vùng có các nucleosome nằm sát nhau, thường chứa các gene bị bất hoạt." }, ans: "D" },
+        { id: "7", type: "mcq", q: "Mendel phát hiện ra quy luật di truyền khi nghiên cứu đối tượng nào sau đây?", opts: { A: "Ruồi giấm.", B: "Lúa nước.", C: "Cừu Dolly.", D: "Đậu Hà Lan." }, ans: "D" },
+        { id: "8", type: "mcq", q: "Nhân tố di truyền được gọi theo Mendel, ngày nay theo di truyền học hiện đại gọi là", opts: { A: "kiểu gene.", B: "kiểu hình.", C: "nucleotide.", D: "gene." }, ans: "D" },
+        { id: "9", type: "mcq", q: "Đối với các loài sinh sản hữu tính, bố hoặc mẹ di truyền nguyên vẹn cho con", opts: { A: "kiểu gen.", B: "tính trạng.", C: "allele.", D: "kiểu hình." }, ans: "C" },
+        { id: "10", type: "mcq", q: "Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây có thể làm cho 2 allele của một gene cùng nằm trên một nhiễm sắc thể đơn?", opts: { A: "Lặp đoạn.", B: "Đảo đoạn.", C: "Mất đoạn.", D: "Chuyển đoạn trong một NST." }, ans: "A" },
+        { id: "11", type: "mcq", q: "Một loài thực vật có 4 cặp nhiễm sắc thể được kí hiệu là Aa, Bb, Dd, Ee. Trong các dạng đột biến lệch bội sau đây, dạng nào là thể một?", opts: { A: "AaBbDEe.", B: "AaBbbDdEe.", C: "AaBbDdEe.", D: "AaaBDdE." }, ans: "A" },
+        { id: "12", type: "mcq", q: "Một loài thực vật có 4 cặp nhiễm sắc thể được kí hiệu là Aa, Bb, Dd, Ee. Trong các dạng đột biến lệch bội sau đây, dạng nào là thể ba?", opts: { A: "AaBbDEe.", B: "AaBbbDdEe.", C: "AaBbDdEe.", D: "AaaBDdE." }, ans: "B" },
+        { id: "13", type: "mcq", q: "Thể đột biến nào sau đây có bộ nhiễm sắc thể (2n - 1)?", opts: { A: "thể một.", B: "thể ba.", C: "thể tam bội.", D: "thể tứ bội." }, ans: "B" },
+        { id: "14", type: "mcq", q: "Hợp tử được hình thành trong trường hợp nào sau đây có thể phát triển thành thể tam bội?", opts: { A: "Giao tử (n) kết hợp với giao tử (n + 1).", B: "Giao tử (2n) kết hợp với giao tử (n).", C: "Giao tử (2n) kết hợp với giao tử (2n).", D: "Giao tử (n) kết hợp với giao tử (n - 1)." }, ans: "D" },
+        { id: "15", type: "mcq", q: "Ở người, hội chứng nào sau đây chỉ biểu hiện ở nam mà không biểu hiện ở nữ?", opts: { A: "Hội chứng Down.", B: "Hội chứng Klinefelter.", C: "Hội chứng Turner.", D: "Hội chứng 3X." }, ans: "B" },
+        { id: "16", type: "mcq", q: "Ở người, hội chứng nào sau đây biểu hiện ở cả 2 giới nam và nữ?", opts: { A: "Hội chứng Down.", B: "Hội chứng Klinefelter.", C: "Hội chứng Turner.", D: "Hội chứng 3X." }, ans: "A" },
+        { id: "17", type: "mcq", q: "Ba loài thực vật có họ hàng gần gũi kí hiệu là loài A, loài B và loài C. Bộ NST của loài A là 2n = 24, của loài B là 2n = 26, của loài C là 2n = 24. Các cây lai giữa loài A và loài B được đa bội hoá tạo ra loài D. Các cây lai giữa loài C và loài D được đa bội hoá tạo ra loài E. Theo lí thuyết, bộ NST của loài E có bao nhiêu NST?", opts: { A: "74.", B: "86.", C: "50.", D: "62." }, ans: "A" },
+        { id: "18", type: "mcq", q: "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ABCDE.FH. Đột biến cấu trúc NST này thuộc dạng", opts: { A: "Đảo đoạn.", B: "Lặp đoạn.", C: "Mất đoạn.", D: "Chuyển đoạn." }, ans: "C" },
+        { id: "19", type: "mcq", q: "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ADCBE.FGH. Đột biến cấu trúc NST này thuộc dạng", opts: { A: "Đảo đoạn.", B: "Lặp đoạn.", C: "Mất đoạn.", D: "Chuyển đoạn." }, ans: "A" },
+        { id: "20", type: "mcq", q: "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ABE.FCDGH. Đột biến cấu trúc NST này thuộc dạng", opts: { A: "Đảo đoạn.", B: "Lặp đoạn.", C: "Mất đoạn.", D: "Chuyển đoạn." }, ans: "D" },
+        { id: "21", type: "mcq", q: "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ABCBCDE.FGH. Đột biến cấu trúc NST này thuộc dạng", opts: { A: "Đảo đoạn.", B: "Lặp đoạn.", C: "Mất đoạn.", D: "Chuyển đoạn." }, ans: "B" },
+        { id: "22", type: "mcq", q: "Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây được sử dụng để loại bỏ các gene quy định các tính trạng bất lợi ở một số giống cây trồng?", opts: { A: "Lặp đoạn.", B: "Đảo đoạn.", C: "Mất đoạn.", D: "Chuyển đoạn trong một nhiễm sắc thể." }, ans: "C" },
+        { id: "23", type: "mcq", q: "Một gene vốn đang hoạt động nay chuyển đến vị trí mới có thể không hoạt động hoặc tăng giảm mức độ hoạt động là hệ quả của đột biến nào sau đây?", opts: { A: "Lệch bội.", B: "Tự đa bội.", C: "Dị đa bội.", D: "Đảo đoạn NST." }, ans: "D" },
+        { id: "24", type: "mcq", q: "Trong công tác giống, hướng tạo ra những giống cây trồng tự đa bội lẻ thường được áp dụng đối với những loại cây nào sau đây?", opts: { A: "Lúa, đậu phộng.", B: "Điều, đậu tương.", C: "Cà phê, ngô.", D: "Nho, dưa hấu." }, ans: "D" },
+        { id: "25", type: "mcq", q: "Các phát biểu nào sau đây đúng với đột biến đảo đoạn nhiễm sắc thể? (1) Có thể làm giảm khả năng sinh sản. (2) Làm thay đổi trình tự phân bố gene trên nhiễm sắc thể. (3) Làm thay đổi thành phần gene trong nhóm gene liên kết. (4) Làm giảm hoặc tăng số lượng gene trên nhiễm sắc thể.", opts: { A: "(1), (2).", B: "(2), (4).", C: "(1), (4).", D: "(2), (3)." }, ans: "A" },
+        { id: "26", type: "mcq", q: "Ở người, hội chứng nào sau đây là thể một?", opts: { A: "Hội chứng Turner.", B: "Hội chứng 3X.", C: "Hội chứng Down.", D: "Hội chứng Klinefelter." }, ans: "A" },
+        { id: "27", type: "mcq", q: "Các nhà khoa học Việt Nam đã tạo ra giống dâu tằm tam bội (3n) có nhiều đặc tính quý như: bản lá dày, năng suất cao ... bằng cách:", opts: { A: "Cho lai cây 2n với cây 1n.", B: "Đa bội hoá cây 2n thành cây 4n rồi lấy giao tử 3n từ cây này và nhân lên thành cây 3n.", C: "Xử lí colchicine ở cây dâu tằm 2n để tạo giao tử 2n rồi cho lai với cây 2n bình thường.", D: "Xử lí colchicine dâu tằm 2n thành 4n, sau đó cho lai giữa dâu tằm 4n với dâu tằm 2n." }, ans: "D" },
+        { id: "28", type: "mcq", q: "Một loài sinh vật có 2n = 16 NST. Số NST của thể không, thể ba, thể tứ bội lần lượt là", opts: { A: "14, 15, 18.", B: "14, 17, 32.", C: "14, 15, 32.", D: "14, 17, 64." }, ans: "B" },
+        { id: "29", type: "mcq", q: "Một loài sinh vật có 2n = 24 NST. Số NST của thể một, thể bốn, thể tam bội lần lượt là", opts: { A: "23, 26, 36.", B: "23, 26, 72.", C: "12, 48, 36.", D: "25, 26, 36." }, ans: "A" },
+        { id: "30", type: "mcq", q: "Ở người, bệnh hoặc hội chứng nào sau đây chỉ gặp ở nữ mà không gặp ở nam?", opts: { A: "Hội chứng Down.", B: "Bệnh còi xương do giảm phosphate máu.", C: "Hội chứng Turner.", D: "Hội chứng Klinefelter." }, ans: "A" },
+        { id: "31", type: "mcq", q: "Bệnh hoặc hội chứng nào sau đây ở người là do một đột biến cấu trúc nhiễm sắc thể?", opts: { A: "Hội chứng Down do thừa NST 21.", B: "Hội chứng 3X.", C: "Hội chứng Klinefelter.", D: "Bệnh ung thư bạch cầu." }, ans: "D" },
+        { id: "32", type: "mcq", q: "Sự trao đổi chéo không cân giữa hai Chromatit khác nguồn trong cặp nhiễm sắc thể kép tương đồng xảy ra ở kì đầu của giảm phân I có thể làm phát sinh các loại đột biến nào sau đây?", opts: { A: "Lặp đoạn và chuyển đoạn nhiễm sắc thể.", B: "Mất đoạn và đảo đoạn nhiễm sắc thể.", C: "Lặp đoạn và mất đoạn nhiễm sắc thể.", D: "Đảo đoạn và lặp đoạn nhiễm sắc thể." }, ans: "C" },
+        { id: "33", type: "mcq", q: "Cho lai giữa cây cải củ có kiểu gene Aabb với cây cải bắp có kiểu gene DDee thu được F1. Đa bội hóa F1 thu được thể song nhị bội. Biết rằng không có đột biến gene và đột biến cấu trúc nhiễm sắc thể, thể song nhị bội có kiểu gene là", opts: { A: "AaBBDDee.", B: "AAbbDDee.", C: "AAbbDDee.", D: "AabbDDee." }, ans: "D" },
+        { id: "34", type: "mcq", q: "Tiến hành lai xa giữa 2 loài thực vật có kiểu gene Aabb và DdEe tạo ra F1. Theo lí thuyết, tiếp tục đa bội hóa các hợp tử F1 thì tạo ra thể song nhị bội có kiểu gene là", opts: { A: "AAbbDDEE.", B: "AAbbDDee.", C: "aabbDDee.", D: "aabbDDEE." }, ans: "A" },
+        { id: "35", type: "mcq", q: "Cơ thể có kiểu gene AAbb giảm phân bình thường tạo ra bao nhiêu loại giao tử?", opts: { A: "4.", B: "2.", C: "3.", D: "1." }, ans: "B" },
+        { id: "36", type: "mcq", q: "Ở cà chua, allele D quy định quả đỏ trội hoàn toàn so với allele d quy định quả vàng. Cho biết quá trình giảm phân không xảy ra đột biến. Theo lý thuyết, những phép lai nào sau đây cho đời con có cả cây quả đỏ và cây quả vàng?", opts: { A: "DD x Dd và Dd x Dd", B: "DD x Dd và Dd x dd", C: "Dd x Dd và Dd x dd", D: "DD x dd và DD x Dd" }, ans: "C" },
+        { id: "37", type: "mcq", q: "Ở cà chua, allele D quy định quả đỏ trội hoàn toàn so với allele d quy định quả vàng. Cho biết quá trình giảm phân không xảy ra đột biến. Theo lý thuyết, những phép lai nào sau đây cho đời con có 100% cây quả đỏ ?", opts: { A: "DD x Dd và Dd x Dd", B: "DD x Dd và Dd x dd", C: "Dd x Dd và Dd x dd", D: "DD x dd và DD x Dd" }, ans: "D" },
+        { id: "38", type: "mcq", q: "Theo lí thuyết, phép lai nào sau đây cho đời con chỉ có 1 kiểu gene dị hợp tử?", opts: { A: "Bb x bb.", B: "BB x bb.", C: "Bb x Bb.", D: "BB x BB." }, ans: "B" },
+        { id: "39", type: "mcq", q: "Theo lí thuyết, phép lai nào sau đây cho đời con gồm toàn kiểu gene đồng hợp trội?", opts: { A: "AA x aa.", B: "AA x Aa.", C: "aa x aa.", D: "AA x AA." }, ans: "D" },
+        { id: "40", type: "mcq", q: "Theo lí thuyết, phép lai nào sau đây cho đời con có 3 loại kiểu gene?", opts: { A: "AA x aa.", B: "AA x Aa.", C: "Aa x Aa.", D: "Aa x aa." }, ans: "C" },
+        { id: "41", type: "mcq", q: "Ở 1 loài thực vật, allele B quy định hoa tím trội hoàn toàn so với allele b quy định hoa trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có 2 loại kiểu hình?", opts: { A: "bb x bb.", B: "BB x bb.", C: "Bb x Bb.", D: "BB x Bb." }, ans: "C" },
+        { id: "42", type: "mcq", q: "Một cá thể có kiểu gene AaBb, khi giảm phân bình thường sẽ tạo ra giao tử AB chiếm tỉ lệ là:", opts: { A: "75%.", B: "50%.", C: "25%.", D: "100%." }, ans: "C" },
+        { id: "43", type: "mcq", q: "Một cá thể có kiểu gene Aabb, khi giảm phân bình thường sẽ tạo ra giao tử Ab chiếm tỉ lệ là:", opts: { A: "75%.", B: "50%.", C: "25%.", D: "100%." }, ans: "B" },
+        { id: "44", type: "mcq", q: "Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về 2 cặp gene đang xét?", opts: { A: "AaBb.", B: "AABb.", C: "AABB.", D: "Aabb." }, ans: "C" },
+        { id: "45", type: "mcq", q: "Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về 1 cặp gene đang xét?", opts: { A: "AaBb.", B: "AABb.", C: "AAbb.", D: "AABB." }, ans: "D" },
+        { id: "46", type: "mcq", q: "Cho biết quá trình giảm phân không xảy ra đột biến. Phép lai AaBb x AaBb cho đời con có kiểu gene AaBb chiếm tỉ lệ", opts: { A: "18,75%", B: "6,25%", C: "12,5%", D: "25%" }, ans: "D" },
+        { id: "47", type: "mcq", q: "Cơ thể có kiểu gene AaBB giảm phân bình thường tạo ra bao nhiêu loại giao tử?", opts: { A: "4.", B: "2.", C: "3.", D: "1." }, ans: "B" },
+        { id: "48", type: "mcq", q: "Cho biết quá trình giảm phân không xảy ra đột biến. Phép lai AaBb x AaBb cho đời con có kiểu gene AaBB chiếm tỉ lệ", opts: { A: "18,75%", B: "6,25%", C: "12,5%", D: "25%" }, ans: "C" },
+        { id: "49", type: "mcq", q: "Cho biết quá trình giảm phân không xảy ra đột biến. Phép lai AaBb x aabb cho đời con có kiểu gene Aabb chiếm tỉ lệ", opts: { A: "18,75%", B: "6,25%", C: "12,5%", D: "25%" }, ans: "D" },
+        { id: "50", type: "mcq", q: "Ở đậu Hà Lan, allele D quy định hạt vàng trội hoàn toàn so với allele d quy định hạt xanh. Cho giao phấn giữa cây hạt vàng thuần chủng với cây hạt xanh được F1. Cho cây F1 tự thụ phấn thì ở F2 có tỉ lệ kiểu gene và tỉ lệ kiểu hình lần lượt là:", opts: { A: "3 : 1 và 1 : 2 : 1.", B: "1 : 2 : 1 và 3 : 1.", C: "3 : 1 và 1 : 1.", D: "1 : 2 : 1 và 1 : 1." }, ans: "B" },
+        { id: "51", type: "mcq", q: "Ở đậu Hà Lan, allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Cho cây hoa đỏ thuần chủng lai với cây hoa trắng (P), thu được F1. Cho cây F1 tự thụ phấn, thu được F2. Tính theo lý thuyết, trong số các cây hoa đỏ ở F2, cây không thuần chủng chiếm tỉ lệ:", opts: { A: "1/4", B: "3/4", C: "2/3", D: "1/3" }, ans: "C" },
+        { id: "52", type: "mcq", q: "Ở đậu Hà Lan, allele B quy định thân cao trội hoàn toàn so với allele b quy định thân thấp. Cho cây thân cao giao phấn với cây thân cao (P), thu được F1 gồm 75% cây thân cao và 25% cây thân thấp. Theo lí thuyết, trong tổng số cây thân cao ở F1, cây thân cao thuần chủng chiếm tỉ lệ là:", opts: { A: "2/3.", B: "1/4.", C: "3/4.", D: "1/3." }, ans: "B" },
+        { id: "53", type: "mcq", q: "Một quần thể thực vật, ở thế hệ xuất phát (P) gồm 300 cá thể có kiểu gene AA và 100 cá thể có kiểu gene aa. Cho tự thụ phấn qua nhiều thế hệ, tỉ lệ kiểu gene ở thế hệ F3 là", opts: { A: "50% AA : 50% aa", B: "75% AA : 25% aa", C: "25% AA : 75% aa", D: "25% AA : 50% Aa : 25% aa" }, ans: "B" },
+        { id: "54", type: "mcq", q: "Cơ thể có kiểu gene nào sau đây là cơ thể thuần chủng?", opts: { A: "aaBb.", B: "AABb.", C: "AABB.", D: "AaBb." }, ans: "B" },
+        { id: "55", type: "mcq", q: "Cơ thể có kiểu gene AaBb giảm phân bình thường tạo ra bao nhiêu loại giao tử?", opts: { A: "2.", B: "4.", C: "3.", D: "1." }, ans: "B" },
+        { id: "56", type: "mcq", q: "Cơ thể có kiểu gene nào sau đây là cơ thể không thuần chủng?", opts: { A: "aabb.", B: "AAbb.", C: "AABB.", D: "AaBb." }, ans: "D" },
+        { id: "57", type: "mcq", q: "Ở một loài thực vật, allele A quy định hoa đỏ trội không hoàn toàn so với allele a quy định hoa trắng, kiểu gene Aa quy định hoa màu hồng. Cho cây hoa đỏ giao phấn với cây hoa trắng (P), thu được F1 toàn cây hoa màu hồng. Các cây F1 tự thụ phấn, thu được F2 có kiểu hình phân li theo tỉ lệ:", opts: { A: "75% cây hoa đỏ : 25% cây hoa trắng.", B: "25% cây hoa đỏ : 50% cây hoa hồng : 25% cây hoa trắng.", C: "50% cây hoa đỏ : 50% cây hoa trắng.", D: "25% cây hoa hồng : 50% cây hoa đỏ : 25% cây hoa trắng." }, ans: "B" },
+        { id: "58", type: "mcq", q: "Ở một loài thực vật, kiểu gene A1A1 quy định hoa màu đỏ, kiểu gene A1A2 quy định hoa màu hồng, kiểu gene A2A2 quy định hoa màu trắng. Cho cây hoa đỏ giao phấn với cây hoa trắng (P), thu được F1 toàn cây hoa màu hồng. Cho cây hoa màu hồng F1 giao phấn với cây hoa trắng, thu được F2 có kiểu hình phân li theo tỉ lệ:", opts: { A: "50% cây hoa hồng : 50% cây hoa trắng.", B: "25% cây hoa đỏ : 50% cây hoa hồng : 25% cây hoa trắng.", C: "50% cây hoa đỏ : 50% cây hoa trắng.", D: "25% cây hoa hồng : 50% cây hoa đỏ : 25% cây hoa trắng." }, ans: "A" },
+        { id: "59", type: "mcq", q: "Ở người, kiểu gene I^A I^A, I^A I^O quy định nhóm máu A; kiểu gene I^B I^B, I^B I^O quy định nhóm máu B; kiểu gene I^A I^B quy định nhóm máu AB; kiểu gene I^O I^O quy định nhóm máu O. Trong một gia đình, người mẹ máu A, bố máu B sinh ra 100% con máu AB. Kiểu gene của mẹ và bố lần lượt là", opts: { A: "I^A I^O và I^B I^O.", B: "I^A I^A và I^B I^O.", C: "I^A I^O và I^B I^B.", D: "I^A I^A và I^B I^B." }, ans: "D" },
+        { id: "60", type: "mcq", q: "Sự phân li độc lập của các cặp nhiễm sắc thể tương đồng trong giảm phân dẫn đến sự phân li độc lập của các cặp allele về các giao tử là cơ sở tế bào học của quy luật", opts: { A: "liên kết gene.", B: "phân li độc lập.", C: "hoán vị gene.", D: "liên kết với giới tính." }, ans: "D" },
+        { id: "61", type: "mcq", q: "Cho biết mỗi gene quy định một tính trạng, gene trội là trội hoàn toàn, các gene phân li độc lập. Theo lý thuyết, phép lai: AabbDD x AaBbDd tạo ra ở đời con có", opts: { A: "18 loại kiểu gene và 8 loại kiểu hình.", B: "12 loại kiểu gene và 8 loại kiểu hình.", C: "18 loại kiểu gene và 4 loại kiểu hình.", D: "12 loại kiểu gene và 4 loại kiểu hình." }, ans: "C" },
+        { id: "62", type: "mcq", q: "Cho biết mỗi gene quy định một tính trạng, gene trội là trội hoàn toàn. Theo lí thuyết, phép lai nào sau đây tạo ra ở đời con có 8 loại kiểu gene và 4 loại kiểu hình?", opts: { A: "AaBbDd x AabbDD.", B: "AaBbDd x aabbdd.", C: "AaBbDd x aaBbDd.", D: "AaBbDd x AaBbDd." }, ans: "C" },
+        { id: "63", type: "mcq", q: "Cho biết mỗi gene quy định một tính trạng, gene trội là trội hoàn toàn. Theo lí thuyết, phép lai nào sau đây tạo ra ở đời con có 12 loại kiểu gene và 8 loại kiểu hình?", opts: { A: "AaBbDd x AaBbDD.", B: "AaBbDd x AabbDd.", C: "AaBbDd x aabbDD.", D: "AaBbDd x AabbDD." }, ans: "D" },
+        { id: "64", type: "mcq", q: "Cho biết mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn và không xảy ra đột biến. Theo lý thuyết, phép lai nào sau đây cho đời con có tỉ lệ phân li kiểu gene khác với tỉ lệ phân li kiểu hình?", opts: { A: "AaBb x aaBb.", B: "Aabb x aaBb.", C: "Aabb x aabb.", D: "AaBb x aabb." }, ans: "A" },
+        { id: "65", type: "mcq", q: "Ở một loài thực vật, người ta tiến hành các phép lai sau: (1) AaBbDd x AaBbdd (2) AaBBDd x AaBBDd (3) AABBDd x AabbDd (4) AaBBDd x AaBbDD. Các phép lai có thể tạo ra cây lai có kiểu gene dị hợp về cả 3 cặp gene là", opts: { A: "(2) và (3).", B: "(1) và (4).", C: "(2) và (4).", D: "(1) và (3)." }, ans: "B" },
+        { id: "66", type: "mcq", q: "Cho biết mỗi gene quy định một tính trạng, các gene phân li độc lập. Theo lý thuyết, phép lai nào sau đây cho đời con có tỉ lệ phân li kiểu gene là 1 : 2 : 1 : 1 : 2 : 1?", opts: { A: "Aabb x Aabb.", B: "AaBb x AaBb.", C: "AaBb x aaBb.", D: "AaBb x aabb." }, ans: "D" },
+        { id: "67", type: "mcq", q: "Ở người, kiểu gene I^A I^A, I^A I^O quy định nhóm máu A; kiểu gene I^B I^B, I^B I^O quy định nhóm máu B; kiểu gene I^A I^B quy định nhóm máu AB; kiểu gene I^O I^O quy định nhóm máu O. Trong một gia đình, người mẹ máu A, bố máu B sinh ra người con máu O. Kiểu gene của mẹ và bố lần lượt là", opts: { A: "I^A I^A và I^B I^O.", B: "I^A I^O và I^B I^B.", C: "I^A I^O và I^B I^O.", D: "I^A I^A và I^B I^B." }, ans: "C" },
+        { id: "68", type: "mcq", q: "Ở người, kiểu gene I^A I^A, I^A I^O quy định nhóm máu A; kiểu gene I^B I^B, I^B I^O quy định nhóm máu B; kiểu gene I^A I^B quy định nhóm máu AB; kiểu gene I^O I^O quy định nhóm máu O. Trường hợp nào sau đây không cần biết nhóm máu của người cha mà vẫn có thể xác định được đứa trẻ nào là con của người mẹ nào?", opts: { A: "Hai người mẹ có nhóm máu A và máu B, hai đứa trẻ có nhóm máu B và máu A.", B: "Hai người mẹ có nhóm máu A và máu O, hai đứa trẻ có nhóm máu O và máu A.", C: "Hai người mẹ có nhóm máu B và máu O, hai đứa trẻ có nhóm máu B và máu O.", D: "Hai người mẹ có nhóm máu AB và máu O, hai đứa trẻ có nhóm máu AB và máu O." }, ans: "D" },
+        { id: "69a", type: "mcq", q: "Ở ngô, màu sắc hạt do hai cặp gene không allele thuộc hai cặp nhiễm sắc thể khác nhau quy định. Những cây có đủ hai gene trội (A-B-) có hạt màu tím, những cây không đủ hai gene trội (A-bb; aaB-; aabb) có hạt màu trắng. Trong phép lai giữa cây hạt tím thuần chủng với cây hạt trắng đồng hợp tử lặn 2 cặp gene (P), thu được F1 toàn cây hạt tím. a) Các cây ngô hạt tím ở F1 có kiểu gene là", opts: { A: "AABB.", B: "AaBb.", C: "AABb.", D: "AABb." }, ans: "C" },
+        { id: "69b", type: "mcq", q: "b) Cho cây ngô hạt tím ở F1 giao phấn với cây hạt trắng đồng hợp tử lặn 2 cặp gene. Theo lí thuyết, ở Fa thu được tỉ lệ kiểu hình là", opts: { A: "3 cây hạt tím : 1 cây hạt trắng.", B: "1 cây hạt tím : 3 cây hạt trắng.", C: "1 cây hạt tím : 1 cây hạt trắng.", D: "9 cây hạt tím : 7 cây hạt trắng." }, ans: "B" },
+        { id: "69c", type: "mcq", q: "c) Cho các cây F1 giao phấn ngẫu nhiên với nhau, thu được F2 có kiểu hình phân li theo tỉ lệ 9 cây hạt tím : 7 cây hạt trắng. Dự đoán nào sau đây về F2 là đúng?", opts: { A: "Các cây hạt trắng thuần chủng có 3 loại kiểu gene khác nhau.", B: "F2 có 16 loại kiểu gene khác nhau.", C: "Trong tổng số các cây hạt tím ở F2, cây dị hợp tử hai cặp gene chiếm tỉ lệ 25%.", D: "Các cây hạt trắng có 7 loại kiểu gene." }, ans: "A" },
+        { id: "70", type: "mcq", q: "Ở loài ốc Physa heterostroha, màu sắc vỏ ốc do hai cặp gene không allele thuộc hai cặp nhiễm sắc thể khác nhau quy định. Những con ốc có đủ hai gene trội (A-B-) có vỏ màu nâu, những con ốc không đủ hai gene trội (A-bb; aaB-; aabb) có vỏ màu trắng. Trong phép lai giữa con ốc vỏ màu nâu thuần chủng với con ốc vỏ màu trắng đồng hợp tử lặn 2 cặp gene (P), thu được F1 toàn con ốc vỏ nâu. Cho các con ốc vỏ nâu F1 lai với nhau, F2 thu được 2 loại kiểu hình với tỉ lệ là", opts: { A: "3 con ốc vỏ nâu : 1 con ốc vỏ trắng.", B: "7 con ốc vỏ nâu : 9 con ốc vỏ trắng.", C: "3 con ốc vỏ trắng : 1 con ốc vỏ nâu.", D: "9 con ốc vỏ nâu : 7 con ốc vỏ trắng." }, ans: "D" },
+        { id: "71", type: "mcq", q: "Khi nói về các bệnh, hội chứng bệnh di truyền ở người, phát biểu nào sau đây đúng?", opts: { A: "Hội chứng Turner do đột biến lệch bội ở NST số 21.", B: "Hội chứng Down do đột biến lệch bội ở NST giới tính.", C: "Bệnh mù màu do gene lặn nằm ở vùng không tương đồng trên NST giới tính X quy định.", D: "Bệnh hồng cầu hình liềm do đột biến gene làm cho chuỗi β-hemoglobin mất một amino acid." }, ans: "C" },
+        { id: "72", type: "mcq", q: "Bệnh còi xương do giảm phosphate máu ở người là do", opts: { A: "allele trội nằm trên NST giới tính X quy định.", B: "allele trội nằm trên NST giới tính Y quy định.", C: "allele lặn nằm trên NST giới tính X quy định.", D: "allele lặn nằm trên NST giới tính Y quy định." }, ans: "A" },
+        { id: "73", type: "mcq", q: "Tính trạng có túm lông trên vành tai ở người là do", opts: { A: "gene nằm trên đoạn không tương đồng của NST giới tính X quy định.", B: "gene nằm trên đoạn không tương đồng của NST giới tính Y quy định.", C: "gene nằm trên đoạn tương đồng của NST giới tính X và Y quy định.", D: "gene nằm trên NST thường quy định." }, ans: "B" },
+        { id: "74", type: "mcq", q: "Khi nói về nhiễm sắc thể giới tính ở người, phát biểu nào sau đây là đúng?", opts: { A: "Trên vùng không tương đồng của nhiễm sắc thể giới tính X và Y đều không mang gene.", B: "Trên vùng tương đồng của nhiễm sắc thể giới tính X và Y, gene tồn tại thành từng cặp allele.", C: "Tính trạng do gene nằm ở vùng không tương đồng trên nhiễm sắc thể giới tính X quy định chỉ biểu hiện ở giới nữ.", D: "Nhiễm sắc thể giới tính chỉ chứa các gene quy định tính trạng giới tính." }, ans: "B" },
+        { id: "75", type: "mcq", q: "Động vật nào sau đây, giới đực mang cặp NST giới tính XO và giới cái mang cặp NST giới tính XX?", opts: { A: "Thỏ.", B: "Châu chấu.", C: "Ruồi giấm.", D: "Gà." }, ans: "B" },
+        { id: "76", type: "mcq", q: "Động vật nào sau đây, giới cái mang cặp NST giới tính XX và giới đực mang cặp NST giới tính XY?", opts: { A: "Ruồi giấm.", B: "Cá.", C: "Châu chấu.", D: "Gà." }, ans: "B" },
+        { id: "77", type: "mcq", q: "Ở chim và một số loài cá, cặp nhiễm sắc thể giới tính của con cái là ...(1)... và con đực là ...(2)... Các kí hiệu thích hợp điền vào chỗ trống (1), (2) lần lượt là", opts: { A: "XX, XY.", B: "XX, XO.", C: "ZW, ZZ.", D: "ZZ, ZW." }, ans: "C" },
+        { id: "78", type: "mcq", q: "Xét 1 gene trên vùng không tương đồng của NST giới tính Y có 2 allele B và b. Cách viết kiểu gene nào sau đây đúng?", opts: { A: "XY^B.", B: "X^B Y.", C: "X^B Y^b.", D: "X^b Y^B." }, ans: "A" },
+        { id: "79", type: "mcq", q: "Xét 1 gene trên vùng không tương đồng của NST giới tính X có 2 allele B và b. Cách viết kiểu gene nào sau đây đúng?", opts: { A: "XY^B.", B: "X^B Y.", C: "X^B Y^b.", D: "X^b Y^B." }, ans: "B" },
+        { id: "80", type: "mcq", q: "Xét 1 gene trên vùng tương đồng của NST giới tính X và Y có 2 alen B và b. Cách viết kiểu gene nào sau đây đúng?", opts: { A: "XY^B.", B: "X^B Y.", C: "X^B Y^b.", D: "X^B Y." }, ans: "C" },
+        { id: "81", type: "mcq", q: "Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có tỉ lệ kiểu hình: 2 ruồi cái mắt đỏ : 1 ruồi đực mắt đỏ : 1 ruồi đực mắt trắng?", opts: { A: "X^A X^a x X^a Y.", B: "X^A X^A x X^a Y.", C: "X^a X^a x X^A Y.", D: "X^A X^a x X^A Y." }, ans: "D" },
+        { id: "82", type: "mcq", q: "Ở người, gene H quy định máu đông bình thường trội hoàn toàn so với allele h gây bệnh máu khó đông, gene này nằm trên vùng không tương đồng của NST giới tính X. Một gia đình có 1 đứa con bệnh máu khó đông và 1 đứa con trai máu đông bình thường. Kiểu gene của người mẹ là:", opts: { A: "X^H X^h", B: "X^H X^H", C: "X^H X^H hoặc X^H X^h", D: "X^h X^h" }, ans: "A" },
+        { id: "83", type: "mcq", q: "Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có tỉ lệ kiểu hình: 1 ruồi cái mắt đỏ : 1 ruồi cái mắt trắng : 1 ruồi đực mắt đỏ : 1 ruồi đực mắt trắng?", opts: { A: "X^A X^a x X^a Y.", B: "X^A X^a x X^A Y.", C: "X^a X^a x X^A Y.", D: "X^A X^A x X^A Y." }, ans: "B" },
+        { id: "84", type: "mcq", q: "Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có tỉ lệ kiểu hình: 1 ruồi cái mắt đỏ : 1 ruồi đực mắt trắng?", opts: { A: "X^A X^a x X^a Y.", B: "X^A X^a x X^A Y.", C: "X^a X^a x X^A Y.", D: "X^A X^A x X^A Y." }, ans: "C" },
+        { id: "85", type: "mcq", q: "Một cá thể có kiểu gen Bd/bD hoán vị gen với tần số (f=40%), khi giảm phân bình thường sẽ tạo ra giao tử BD chiếm tỉ lệ là:", opts: { A: "40%", B: "10%", C: "30%", D: "20%" }, ans: "C" },
+        { id: "86", type: "mcq", q: "Một cá thể có kiểu gen Bd/bD hoán vị gen với tần số (f=20%), khi giảm phân bình thường sẽ tạo ra giao tử Bd chiếm tỉ lệ là:", opts: { A: "40%", B: "10%", C: "20%", D: "30%" }, ans: "A" },
+        { id: "87", type: "mcq", q: "Biết mỗi gen quy định 1 tính trạng, các alen trội là trội hoàn toàn và có hiện tượng liên kết gen hoàn toàn. Trong một phép lai giữa hai cây có kiểu hình giống nhau, thu được đời con có kiểu hình phân li theo tỉ lệ 3 : 1. Phép lai nào sau đây phù hợp với kết quả trên?", opts: { A: "AB/ab x AB/ab", B: "Ab/ab x aB/ab", C: "AB/ab x Ab/ab", D: "Ab/aB x Ab/aB" }, ans: "A" },
+        { id: "88", type: "mcq", q: "Biết mỗi gen quy định 1 tính trạng, các alen trội là trội hoàn toàn và có hiện tượng liên kết gen hoàn toàn. Trong một phép lai giữa hai cây có kiểu hình khác nhau, thu được đời con có kiểu hình phân li theo tỉ lệ 1 : 2 : 1. Phép lai nào sau đây phù hợp với kết quả trên?", opts: { A: "Ab/ab x aB/ab", B: "Ab/ab x Ab/ab", C: "AB/ab x Ab/ab", D: "Ab/aB x Ab/aB" }, ans: "A" },
+        { id: "89", type: "mcq", q: "Nếu tần số hoán vị giữa 2 gene là 10% thì khoảng cách tương đối giữa 2 gene này trên NST là", opts: { A: "40cM.", B: "20cM.", C: "10cM.", D: "5cM." }, ans: "C" },
+        { id: "90", type: "mcq", q: "Quá trình giảm phân ở cơ thể có kiểu gene AB/ab đã xảy ra hoán vị gene. Theo lí thuyết, 2 loại giao tử mang gene hoán vị là", opts: { A: "AB và ab.", B: "Ab và aB.", C: "AB và Ab.", D: "Ab và ab." }, ans: "B" },
+        { id: "91", type: "mcq", q: "Một loài thực vật, xét 2 cặp gene A, a và B, b trên cùng 1 cặp NST. Theo lí thuyết, cách viết kiểu gene nào sau đây là đúng?", opts: { A: "AA/BB", B: "AA/Bb", C: "Aa/Bb", D: "Ab/aB" }, ans: "D" },
+        { id: "92", type: "mcq", q: "Nhà khoa học nào sau đây phát hiện ra hiện tượng liên kết gene và hoán vị gene ở ruồi giấm?", opts: { A: "Mendel.", B: "Jacob.", C: "Morgan.", D: "Monod." }, ans: "C" },
+        { id: "93", type: "mcq", q: "Quá trình giảm phân ở cơ thể có kiểu gene Ab/aB đã xảy ra hoán vị gene. Theo lí thuyết, trong tổng số giao tử được tạo ra, tần số hoán vị gene được tính bằng tổng tỉ lệ % của 2 loại giao tử nào sau đây?", opts: { A: "AB và Ab.", B: "Ab và aB.", C: "AB và ab.", D: "Ab và ab." }, ans: "C" },
+        { id: "94", type: "mcq", q: "Theo lí thuyết, khi nói về sự di truyền các gene ở thú, phát biểu nào sau đây sai?", opts: { A: "Các gene trên NST thường biểu hiện kiểu hình ở 2 giới đực và cái.", B: "Các gene ở vùng không tương đồng trên NST giới tính X chỉ biểu hiện kiểu hình ở giới cái.", C: "Các gene trên cùng 1 NST thường di truyền cùng nhau thành nhóm gene liên kết.", D: "Các gene ở vùng không tương đồng trên NST giới tính Y chỉ biểu hiện kiểu hình ở giới đực." }, ans: "B" },
+        { id: "95", type: "mcq", q: "Theo lí thuyết, phép lai P: AB/AB x Ab/ab tạo ra F1 có bao nhiêu loại kiểu gene?", opts: { A: "2.", B: "4.", C: "3.", D: "1." }, ans: "A" },
+        { id: "96", type: "mcq", q: "Theo lí thuyết, quá trình giảm phân ở cơ thể có kiểu gene Ab/aB tạo ra bao nhiêu loại giao tử liên kết?", opts: { A: "3.", B: "2.", C: "4.", D: "1." }, ans: "B" },
+        { id: "97", type: "mcq", q: "Ở ruồi giấm, allele A quy định thân xám là trội hoàn toàn so với allele a quy định thân đen; allele B quy định cánh dài là trội hoàn toàn so với allele b quy định cánh cụt. Kiểu gene nào sau đây quy định kiểu hình thân xám, cánh cụt?", opts: { A: "AB/AB", B: "ab/ab", C: "ab/ab", D: "Ab/Ab" }, ans: "D" },
+        { id: "98", type: "mcq", q: "Ở ruồi giấm, allele A quy định thân xám là trội hoàn toàn so với allele a quy định thân đen; allele B quy định cánh dài là trội hoàn toàn so với allele b quy định cánh cụt; 2 cặp gene này cùng nằm trên 1 cặp NST thường. Cho ruồi giấm thân xám, cánh dài thuần chủng lai với ruồi giấm thân đen, cánh cụt (P), thu được F1 toàn ruồi thân xám, cánh dài. Lai phân tích ruồi đực F1 thân xám, cánh dài với ruồi cái thân đen, cánh cụt, ở Fa thu được tỉ lệ kiểu hình là", opts: { A: "50% thân xám, cánh cụt : 50% thân đen, cánh dài.", B: "75% thân xám, cánh dài : 25% thân đen, cánh cụt.", C: "25% thân xám, cánh dài : 25% thân đen, cánh cụt : 25% thân xám, cánh cụt : 25% thân đen, cánh dài.", D: "50% thân xám, cánh dài : 50% thân đen, cánh cụt." }, ans: "D" },
+        { id: "99", type: "mcq", q: "Quá trình giảm phân ở cơ thể có kiểu gene AB/ab không xảy ra hoán vị gene. Theo lí thuyết, cơ thể này tạo ra các loại giao tử là", opts: { A: "AB và ab.", B: "Ab và aB.", C: "AB và aB.", D: "Ab và ab." }, ans: "A" }
+    ];
+
+    const SU_DATA = [
+        { id: "1", type: "mcq", q: "Tầm nhìn ASEAN sau năm 2025 bổ sung những nội dung hợp tác mới nào?", opts: { A: "Hợp tác phát triển cơ sở hạ tầng, thương mại điện tử, chuyển đổi số.", B: "Hợp tác về chuyển đổi số, phát triển nền kinh tế số, kinh tế xanh...", C: "Đẩy mạnh hợp tác bảo vệ quyền của nhóm đối tượng yếu thế.", D: "Bảo vệ phụ nữ, trẻ em, người già, người khuyết tật, người lao động di cư." }, ans: "B" },
+        { id: "2", type: "mcq", q: "Cộng đồng ASEAN cần làm gì để giải quyết vấn đề Biển Đông hiện nay?", opts: { A: "Sự đồng thuận giữa các quốc gia và vai trò trung tâm của ASEAN.", B: "Lợi dụng mâu thuẫn giữa các nước lớn về vấn đề Biển Đông.", C: "Thực hiện chiến lược phát triển kinh tế biển.", D: "Phát huy tinh thần đoàn kết của nhân dân trong khu vực." }, ans: "A" },
+        { id: "3", type: "mcq", q: "Đâu không phải là nguyên tắc trong quan hệ các nước ASEAN được nêu ra ở Hiệp ước Ba-li (2/1976)?", opts: { A: "Bình đẳng chủ quyền giữa các quốc gia, các dân tộc.", B: "Tôn trọng chủ quyền và toàn vẹn lãnh thổ các nước.", C: "Không can thiệp vào công việc nội bộ của nhau.", D: "Giải quyết các tranh chấp bằng biện pháp hòa bình." }, ans: "A" },
+        { id: "4", type: "mcq", q: "Điểm giống nhau giữa Cộng đồng Chính trị - An ninh ASEAN và Cộng đồng Kinh tế ASEAN là", opts: { A: "nhằm mục đích bảo vệ hòa bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.", B: "có một số nội dung chính là bảo đảm bền vững về môi trường và phát triển con người.", C: "nhằm nâng hợp tác chính trị - an ninh lên một nấc thang mới cao hơn và chặt chẽ hơn.", D: "tạo ra thị trường và cơ chế sản xuất chung trong đó có sự lưu chuyển tự do của hàng hóa." }, ans: "A" },
+        { id: "5", type: "mcq", q: "Nội dung nào sau đây là điểm khác nhau giữa Cộng đồng Văn hóa - Xã hội ASEAN so với Cộng đồng Kinh tế ASEAN?", opts: { A: "nhằm mục đích bảo vệ hòa bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.", B: "có một số nội dung chính là bảo đảm bền vững về môi trường và phát triển con người.", C: "nhằm nâng hợp tác chính trị - an ninh lên một nấc thang mới cao hơn và chặt chẽ hơn.", D: "tạo ra thị trường và cơ chế sản xuất chung trong đó có sự lưu chuyển tự do của hàng hóa." }, ans: "B" },
+        { id: "6", type: "mcq", q: "Những địa phương giành được chính quyền sớm nhất trong cả nước trong Tổng khởi nghĩa tháng Tám năm 1945 là:", opts: { A: "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.", B: "Thái Nguyên, Bắc Giang, Hải Dương, Hà Nội.", C: "Hà Nội, Huế, Sài Gòn, Quảng Nam, Đà Nẵng.", D: "Cao Bằng, Hà Giang, Bắc Giang, Hải Dương." }, ans: "A" },
+        { id: "7", type: "mcq", q: "Một trong những địa phương giành chính quyền sau cùng trong Tổng khởi nghĩa tháng Tám năm 1945 là:", opts: { A: "Bến Tre.", B: "Bình Định.", C: "Hà Tiên.", D: "Cần Thơ." }, ans: "C" },
+        { id: "8", type: "mcq", q: "Ngày 13/8/1945, Trung ương Đảng và Tổng bộ Việt Minh đã thông qua quyết định nào dưới đây?", opts: { A: "Quyết định khởi nghĩa ở Hà Nội.", B: "Đã phát động cao trào kháng Nhật.", C: "Thống nhất lực lượng vũ trang Việt Nam.", D: "Phát lệnh Tổng khởi nghĩa trên cả nước." }, ans: "D" },
+        { id: "9", type: "mcq", q: "Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp ở Tân Trào (14 - 15/8/1945) đã thông qua kế hoạch nào sau đây?", opts: { A: "Thống nhất các lực lượng vũ trang.", B: "Quyết định khởi nghĩa ở Hà Nội.", C: "Lãnh đạo toàn dân Tổng khởi nghĩa.", D: "Giải phóng dân tộc trong năm 1945." }, ans: "C" },
+        { id: "10", type: "mcq", q: "Sự kiện nào sau đây đánh dấu nước Việt Nam Dân chủ Cộng hòa được thành lập?", opts: { A: "Hồ Chí Minh đọc Tuyên ngôn Độc lập (2/9/1945).", B: "Đại hội quốc dân họp ở Tân Trào (8/1945).", C: "Hội nghị đại biểu toàn quốc của Đảng (8/1945).", D: "Tiến hành Tổng tuyển cử bầu Quốc hội (1/1946)." }, ans: "A" },
+        { id: "11", type: "mcq", q: "Nội dung nào dưới đây là điều kiện khách quan thuận lợi cho Cách mạng tháng Tám nổ ra?", opts: { A: "Chiến tranh thế giới thứ hai bùng nổ.", B: "Phát xít Đức đầu hàng Đồng minh.", C: "Mỹ ném bom nguyên tử xuống Nhật Bản.", D: "Nhật đầu hàng Đồng minh vô điều kiện." }, ans: "D" },
+        { id: "12", type: "mcq", q: "Sự kiện nào dưới đây đánh dấu chế độ phong kiến ở Việt Nam đã sụp đổ hoàn toàn?", opts: { A: "Giành được chính quyền ở Hà Nội.", B: "Khởi nghĩa thắng lợi trong cả nước.", C: "Vua Bảo Đại tuyên bố thoái vị.", D: "Hồ Chí Minh đọc Tuyên ngôn Độc lập." }, ans: "C" },
+        { id: "13", type: "mcq", q: "Chiều ngày 16 - 8 - 1945, theo lệnh của Ủy ban khởi nghĩa, một đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy, xuất phát từ Tân Trào tiến về giải phóng", opts: { A: "thị xã Cao Bằng.", B: "thị xã Thái Nguyên.", C: "thị xã Tuyên Quang.", D: "thị xã Lào Cai." }, ans: "B" },
+        { id: "14", type: "mcq", q: "Bản Tuyên ngôn Độc lập được Chủ tịch Hồ Chí Minh đọc tại", opts: { A: "Nhà hát lớn Hà Nội.", B: "khu giải phóng Việt Bắc.", C: "Dinh Độc Lập.", D: "Quảng trường Ba Đình." }, ans: "D" },
+        { id: "15", type: "mcq", q: "Các đại biểu đều nhất trí tán thành chủ trương Tổng khởi nghĩa của Đảng, cử ra Ủy ban dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch, đó là quyết định của:", opts: { A: "Hội nghị toàn quốc của Đảng họp ở Tân Trào (15 - 8 - 1945).", B: "Đại hội quốc dân ở Tân Trào (16 - 8 - 1945).", C: "Hội nghị đại biểu toàn quốc lần thứ I ở Ma Cao (Trung Quốc) năm 1935.", D: "Hội nghị Quân sự cách mạng Bắc Kì (4 - 1945)." }, ans: "B" },
+        { id: "16", type: "mcq", q: "Nội dung nào sau đây không phải là ý nghĩa của Cách mạng tháng Tám năm 1945?", opts: { A: "Phá tan xiềng xích nô lệ của Pháp - Nhật và phong kiến, đem lại độc lập tự do cho dân tộc.", B: "Mở ra một kỷ nguyên mới trong lịch sử dân tộc: độc lập dân tộc gắn liền với chủ nghĩa xã hội.", C: "Buộc Pháp công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam.", D: "Thắng lợi đầu tiên trong thời đại mới của một dân tộc nhược tiểu đã tự giải phóng khỏi ách đế quốc thực dân." }, ans: "C" },
+        { id: "17", type: "mcq", q: "Ý nào không đúng về Cách mạng tháng Tám năm 1945 ở Việt Nam?", opts: { A: "Nhiệm vụ: lật đổ sự thống trị của thực dân Pháp, phát xít Nhật và tay sai.", B: "Lực lượng: công nhân, nông dân, tiểu tư sản, tư sản dân tộc, bộ phận trung và tiểu địa chủ...", C: "Lãnh đạo: giai cấp công nhân với đội tiên phong là Đảng Cộng sản Đông Dương.", D: "Hình thức và phương pháp: có sự kết hợp giữa đấu tranh chính trị và đấu tranh vũ trang." }, ans: "A" },
+        { id: "18", type: "mcq", q: "Đâu không phải là ý nghĩa đối với thế giới của Cách mạng tháng Tám năm 1945 ở Việt Nam?", opts: { A: "Góp phần vào chiến thắng chủ nghĩa phát xít trong Chiến tranh thế giới thứ hai.", B: "Chọc thủng khâu yếu nhất trong hệ thống thuộc địa, góp phần làm suy yếu chủ nghĩa đế quốc.", C: "Góp phần cổ vũ các dân tộc thuộc địa và phụ thuộc đứng lên đấu tranh tự giải phóng.", D: "Có ảnh hưởng đến công cuộc đấu tranh giải phóng dân tộc của In-đô-nê-xia và Lào." }, ans: "D" },
+        { id: "19", type: "mcq", q: "Cộng đồng ASEAN chính thức được thành lập vào thời gian nào?", opts: { A: "Ngày 8/8/1967.", B: "Ngày 24/2/1976.", C: "Ngày 31/12/2015.", D: "Ngày 22/11/2015." }, ans: "C" },
+        { id: "20", type: "mcq", q: "Một trong những nội dung hợp tác của Cộng đồng Chính trị - An ninh ASEAN (APSC) là", opts: { A: "xây dựng một thị trường đơn nhất và cơ sở sản xuất chung.", B: "thúc đẩy hợp tác an ninh và phòng chống khủng bố, tội phạm xuyên quốc gia.", C: "xóa đói giảm nghèo và thu hẹp khoảng cách phát triển xã hội.", D: "bảo đảm phát triển bền vững về môi trường và ứng phó biến đổi khí hậu." }, ans: "B" },
+        { id: "21", type: "mcq", q: "Ba trụ cột chính của Cộng đồng ASEAN bao gồm:", opts: { A: "Cộng đồng Chính trị - An ninh, Cộng đồng Kinh tế và Cộng đồng Văn hóa - Xã hội.", B: "Cộng đồng Quân sự, Cộng đồng Tài chính và Cộng đồng Giáo dục - Khoa học.", C: "Cộng đồng Ngoại giao, Cộng đồng Thương mại và Cộng đồng Môi trường.", D: "Cộng đồng An ninh, Cộng đồng Đầu tư và Cộng đồng Du lịch - Văn hóa." }, ans: "A" },
+        { id: "22", type: "mcq", q: "Tổ chức ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc (Thái Lan) với sự tham gia của 5 quốc gia sáng lập là:", opts: { A: "In-đô-nê-xia, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan.", B: "Việt Nam, Lào, Cam-pu-chia, Thái Lan và Mi-an-ma.", C: "In-đô-nê-xia, Bru-nây, Phi-líp-pin, Xin-ga-po và Thái Lan.", D: "Ma-lai-xi-a, Xin-ga-po, Thái Lan, Việt Nam và Phi-líp-pin." }, ans: "A" },
+        { id: "23", type: "mcq", q: "Cơ sở pháp lý quan trọng cho sự hoạt động và liên kết của Cộng đồng ASEAN được thông qua năm 2007 là", opts: { A: "Tuyên bố Băng Cốc.", B: "Hiệp ước Ba-li.", C: "Hiến chương ASEAN.", D: "Tầm nhìn ASEAN 2020." }, ans: "C" },
+        { id: "24", type: "mcq", q: "Trong ba trụ cột của Cộng đồng ASEAN, trụ cột nào hướng tới việc tạo ra một thị trường đơn nhất và cơ sở sản xuất chung?", opts: { A: "Cộng đồng Chính trị - An ninh ASEAN (APSC).", B: "Cộng đồng Kinh tế ASEAN (AEC).", C: "Cộng đồng Văn hóa - Xã hội ASEAN (ASCC).", D: "Cộng đồng Quốc phòng - An ninh ASEAN." }, ans: "B" },
+        { id: "25", type: "mcq", q: "Cơ quan hoạch định chính sách cao nhất của ASEAN theo quy định của Hiến chương ASEAN là", opts: { A: "Hội nghị Bộ trưởng Ngoại giao ASEAN (AMM).", B: "Ban Thư ký ASEAN.", C: "Hội nghị Cấp cao ASEAN.", D: "Diễn đàn Khu vực ASEAN (ARF)." }, ans: "C" },
+        { id: "26", type: "mcq", q: "Mục tiêu bao trùm của Cộng đồng Văn hóa - Xã hội ASEAN (ASCC) là xây dựng một cộng đồng", opts: { A: "liên minh quân sự phòng thủ chung vững mạnh.", B: "tự do lưu chuyển vốn và lao động có tay nghề cao.", C: "hướng tới người dân, lấy người dân làm trung tâm và có trách nhiệm xã hội.", D: "thống nhất sử dụng một đồng tiền chung trong toàn khu vực." }, ans: "C" },
+        { id: "27", type: "mcq", q: "Trong Tổng khởi nghĩa tháng Tám năm 1945, thắng lợi ở những đô thị lớn nào có ý nghĩa quyết định nhất đến thắng lợi trên cả nước?", opts: { A: "Bắc Giang, Hải Dương, Hà Tĩnh.", B: "Hà Nội, Huế, Sài Gòn.", C: "Thái Nguyên, Tuyên Quang, Cao Bằng.", D: "Đà Nẵng, Cần Thơ, Hải Phòng." }, ans: "B" },
+        { id: "28", type: "mcq", q: "Cơ quan nào được thành lập ngày 13/8/1945 để trực tiếp chỉ đạo cuộc Tổng khởi nghĩa giành chính quyền trong cả nước?", opts: { A: "Ủy ban Dân tộc giải phóng Việt Nam.", B: "Ủy ban Khởi nghĩa toàn quốc.", C: "Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa.", D: "Mặt trận Việt Nam Độc lập Đồng minh." }, ans: "B" },
+        { id: "29", type: "mcq", q: "Cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam giành thắng lợi trọn vẹn trên cả nước trong khoảng thời gian nào?", opts: { A: "Từ ngày 14/8 đến ngày 28/8/1945.", B: "Từ ngày 19/8 đến ngày 2/9/1945.", C: "Từ ngày 13/8 đến ngày 30/8/1945.", D: "Từ ngày 15/8 đến ngày 25/8/1945." }, ans: "A" },
+        { id: "30", type: "mcq", q: "Khởi nghĩa giành chính quyền ở Hà Nội trong Cách mạng tháng Tám năm 1945 giành thắng lợi vào ngày nào?", opts: { A: "Ngày 16/8/1945.", B: "Ngày 19/8/1945.", C: "Ngày 23/8/1945.", D: "Ngày 25/8/1945." }, ans: "B" },
+        { id: "31", type: "mcq", q: "Trong Cách mạng tháng Tám năm 1945, nhân dân Huế và Sài Gòn giành được chính quyền lần lượt vào các ngày nào?", opts: { A: "Ngày 19/8 và ngày 23/8/1945.", B: "Ngày 23/8 và ngày 25/8/1945.", C: "Ngày 25/8 và ngày 28/8/1945.", D: "Ngày 18/8 và ngày 23/8/1945." }, ans: "B" },
+        { id: "32", type: "mcq", q: "Tổ chức mặt trận nào đã tập hợp, đoàn kết rộng rãi các tầng lớp nhân dân Việt Nam trong Cách mạng tháng Tám năm 1945?", opts: { A: "Mặt trận Liên Việt.", B: "Mặt trận Dân chủ Đông Dương.", C: "Mặt trận Việt Minh.", D: "Mặt trận Tổ quốc Việt Nam." }, ans: "C" },
+        { id: "33", type: "mcq", q: "Tính chất điển hình nhất của Cách mạng tháng Tám năm 1945 ở Việt Nam là", opts: { A: "cách mạng tư sản dân quyền kiểu cũ.", B: "cách mạng xã hội chủ nghĩa.", C: "cách mạng giải phóng dân tộc.", D: "cách mạng ruộng đất triệt để." }, ans: "C" },
+        { id: "34", type: "mcq", q: "Quân lệnh số 1 chính thức phát lệnh Tổng khởi nghĩa trên cả nước được ban bố vào đêm ngày", opts: { A: "13/8/1945.", B: "14/8/1945.", C: "15/8/1945.", D: "16/8/1945." }, ans: "A" },
+        { id: "35", type: "mcq", q: "Nguyên nhân chủ quan có ý nghĩa quyết định nhất đưa đến thắng lợi của Cách mạng tháng Tám năm 1945 là", opts: { A: "truyền thống yêu nước nồng nàn, tinh thần đoàn kết đấu tranh của dân tộc.", B: "sự lãnh đạo đúng đắn, sáng tạo của Đảng đứng đầu là Chủ tịch Hồ Chí Minh.", C: "quá trình chuẩn bị chu đáo về lực lượng chính trị và lực lượng vũ trang suốt 15 năm.", D: "chiến thắng của phe Đồng minh trong cuộc chiến tranh chống chủ nghĩa phát xít." }, ans: "B" }
+    ];
+
+    const PASSAGE_1 = "Sau khi gia nhập WTO nền kinh tế Việt Nam đã có những thay đổi mạnh mẽ. Hội nhập kinh tế đã tạo ra cơ hội lớn cho Việt Nam trong việc thu hút đầu tư và phát triển các ngành kinh tế. Trong năm 2023, GDP của Việt Nam đạt khoảng 4.000 tỷ đô la Mỹ, với mức tăng trưởng 6,5% so với năm trước. Đặc biệt, xuất khẩu hàng hóa của Việt Nam đã đạt gần 400 tỷ đô la Mỹ, trong đó mặt hàng công nghệ thông tin và điện tử chiếm tỷ trọng lớn. Tuy nhiên, một số doanh nghiệp vẫn phải đối mặt với thách thức về chất lượng sản phẩm và tuân thủ quy định quốc tế.";
+    const PASSAGE_2 = "Sau 10 năm gắn bó, chị M bị công ty X sa thải vì không đáp ứng được yêu cầu về chuyên môn, số tiền trợ cấp nghỉ việc của công ty và tiền hưởng bảo hiểm thất nghiệp giúp chị tạm thời ổn định cuộc sống. Nhận thấy nhu cầu giúp việc gia đình ngày càng tăng, chị cùng một số người bạn nghỉ việc cùng công ty đã thành lập mô hình cung cấp dịch vụ giúp việc gia đình. Vì được trả lương cao, làm việc linh hoạt nên nhiều công nhân trong công ty đã tranh thủ thời gian nghỉ việc để làm thêm cho chị M. Nhiều gia đình sau khi sử dụng các dịch vụ do chị M cung cấp đã rất hài lòng vì vừa tiết kiệm lại chủ động trong thời gian nên đã từ bỏ thuê người giúp việc gia đình để sử dụng dịch vụ giúp việc theo giờ.";
+    const PASSAGE_3 = "Với mục đích có thêm thu nhập để giúp đỡ bố mẹ và trang trải chi phí học tập. Nhóm sinh viên của trường đại học X đã góp vốn khởi nghiệp bằng hình thức mở quán café với đối tượng khách hàng chính là các bạn sinh viên. Khi đi vào hoạt động, do không tìm được nguồn hàng chất lượng tốt với giá ưu đãi, thiếu kinh nghiệm trong việc quản lý kinh doanh và chiến lược tiếp thị bán hàng chưa phù hợp nên quán đã không cạnh tranh được với những quán cafe xung quanh. Chi phí thuê mặt bằng ngày càng tăng vì vậy các bạn đã đi đến quyết định đóng cửa và thanh lý hợp đồng. Sau khi giải thể một số bạn đã chủ động đi làm thuê cho một số quán café khác để lấy tiền trả nợ và duy trì việc học cũng như lấy kinh nghiệm để sau này có thể khởi nghiệp theo hướng khác.";
+    const PASSAGE_4 = "Công ty Y do bà H làm giám đốc hoạt động trong lĩnh vực sản xuất thực phẩm hữu cơ, ngoài việc nâng cao chất lượng hướng tới cung cấp các sản phẩm an toàn cho sức khỏe người tiêu dùng, Ban lãnh đạo công ty luôn chú trọng đến phúc lợi của nhân viên thông qua việc tổ chức các khóa đào tạo kỹ năng và chăm sóc sức khỏe cho người lao động. Năm 2023, để nâng cao chất lượng sản phẩm và mở rộng thị trường, công ty đã đầu tư 2 tỷ đồng vào việc xây dựng nhà máy mới áp dụng công nghệ tiên tiến trong sản xuất. Nhờ đó doanh thu của công ty tăng trưởng mạnh mẽ, thị trường ngày càng được mở rộng. Đầu năm 2024, bà H quyết định huy động vốn từ các nhà đầu tư bên ngoài để mở rộng quy mô sản xuất, chuyển đổi công ty thành công ty cổ phần nhằm thu hút thêm nguồn lực tài chính.";
+
+    const GDKT_P1_DATA = [
+        { id: "I.1", part: "p1", type: "mcq", q: "Việc các chủ thể kinh tế thực hiện tốt trách nhiệm xã hội của mình khi kinh doanh sẽ đem lại lợi ích nào dưới đây đối với sự phát triển bền vững?", opts: { A: "Bảo vệ bất bình đẳng xã hội.", B: "Bảo vệ môi trường sống.", C: "Gây rối loạn thị trường.", D: "Cạnh tranh không lành mạnh." }, ans: "B" },
+        { id: "I.2", part: "p1", type: "mcq", q: "Khi đại dịch Covid 19 bùng phát, doanh nghiệp HD đã trích quỹ để ủng hộ Quỹ vacxin của chính phủ, việc làm này thể hiện trách nhiệm xã hội của doanh nghiệp ở hình thức nào dưới đây?", opts: { A: "Trách nhiệm nhân văn.", B: "Trách nhiệm đạo đức.", C: "Trách nhiệm pháp lý.", D: "Trách nhiệm kinh tế." }, ans: "A" },
+        { id: "I.3", part: "p1", type: "mcq", q: "Đối với mỗi quốc gia, phát triển kinh tế thể hiện ở nội dung nào dưới đây?", opts: { A: "Chuyển dịch vùng sản xuất.", B: "Chuyển dịch cơ cấu ngành.", C: "Chuyển dịch việc phân phối.", D: "Chuyển đổi mô hình tiền tệ." }, ans: "B" },
+        { id: "I.4", part: "p1", type: "mcq", q: "Về mặt kinh tế, một trong những vai trò của bảo hiểm là góp phần giúp các cá nhân và tổ chức tham gia bảo hiểm", opts: { A: "chiếm đoạt tài sản của nhau.", B: "ngày càng lệ thuộc vào nhau.", C: "ổn định được nguồn tài chính.", D: "thu được nhiều lợi nhuận." }, ans: "C" },
+        { id: "I.5", part: "p1", type: "mcq", q: "Nội dung nào dưới đây không thể hiện mục đích của việc lập kế hoạch kinh doanh?", opts: { A: "Xác định phương thức thực hiện.", B: "Thống nhất cá nhân làm chủ.", C: "Dự báo khó khăn, vướng mắc.", D: "Huy động nguồn lực tham gia." }, ans: "B" },
+        { id: "I.6", part: "p1", type: "mcq", q: "Loại hình bảo hiểm nào mà tổ chức bảo hiểm chấp nhận rủi ro của người được bảo hiểm trên cơ sở bên mua bảo hiểm và đóng phí bảo hiểm để tổ chức bảo hiểm bồi thường, trả tiền bảo hiểm khi xảy ra sự kiện bảo hiểm theo thoả thuận trong hợp đồng bảo hiểm đã được hai bên kí kết?", opts: { A: "Bảo hiểm y tế.", B: "Bảo hiểm thất nghiệp.", C: "Bảo hiểm thương mại.", D: "Bảo hiểm xã hội." }, ans: "C" },
+        { id: "I.7", part: "p1", type: "mcq", q: "Một trong những thước đo để đánh giá mức tăng trưởng kinh tế của một quốc gia đó là dựa vào", opts: { A: "chỉ số giảm nghèo đa chiều.", B: "tổng hàng hóa xuất khẩu.", C: "tổng thu nhập quốc dân.", D: "chỉ số phát triển bền vững." }, ans: "C" },
+        { id: "I.8", part: "p1", type: "mcq", q: "Quá trình liên kết, hợp tác giữa hai quốc gia với nhau dựa trên nguyên tắc bình đẳng, cùng có lợi, tôn trọng độc lập chủ quyền của nhau là biểu hiện của hình thức hợp tác quốc tế ở cấp độ", opts: { A: "toàn cầu.", B: "khu vực.", C: "song phương.", D: "toàn diện." }, ans: "C" },
+        { id: "I.9", part: "p1", type: "mcq", q: "Việc Nhà nước có chính sách hỗ trợ gạo từ nguồn ngân sách nhà nước cho nhân dân các vùng khó khăn dịp Tết nguyên đán là thực hiện chính sách an sinh xã hội nào dưới đây?", opts: { A: "Chính sách hỗ trợ bảo hiểm.", B: "Chính sách trợ giúp xã hội.", C: "Chính sách trợ giúp việc làm.", D: "Chính sách hỗ trợ thu nhập." }, ans: "B" },
+        { id: "I.10", part: "p1", type: "mcq", q: "Việc chủ thể kinh doanh xác định những nhiệm vụ cụ thể mà doanh nghiệp phải hoàn thành, những kết quả cần đạt được trong những khoảng thời gian nhất định là thực hiện bước nào trong quá trình lập kế hoạch kinh doanh?", opts: { A: "Xác định mục tiêu kinh doanh.", B: "Đánh giá các cơ hội trong kinh doanh.", C: "Phân tích các điều kiện để kinh doanh.", D: "Xác định ý tưởng kinh doanh." }, ans: "A" },
+        { id: "I.11", part: "p1", type: "mcq", q: "Chính sách an sinh xã hội không có vai trò nào dưới đây đối với đối tượng được hưởng?", opts: { A: "Phòng ngừa biến cố.", B: "Ngăn ngừa rủi ro.", C: "Khắc phục rủi ro.", D: "Quản lý xã hội." }, ans: "D" },
+        { id: "I.12", part: "p1", type: "mcq", q: "Đối với sự phát triển kinh tế xã hội, chính sách an sinh xã hội có vai trò nào dưới đây?", opts: { A: "Khắc phục rủi ro gặp phải.", B: "Giải quyết các vấn đề xã hội.", C: "Nâng cao chất lượng đời sống.", D: "Nâng cao vị thế của cá nhân." }, ans: "C" },
+        { id: "I.13", part: "p1", type: "mcq", q: "Nội dung nào dưới đây không thể hiện mục đích của việc lập kế hoạch kinh doanh?", opts: { A: "Xác định mục tiêu kinh doanh.", B: "Đưa ra phương hướng thực hiện.", C: "Xác định chiến lược thị trường.", D: "Đưa ra thời gian thành công." }, ans: "D" },
+        { id: "I.14", part: "p1", type: "mcq", q: "Khi doanh nghiệp tham gia các hoạt động thiện nguyện góp phần cho sự phát triển của cộng đồng là thực hiện trách nhiệm xã hội ở hình thức nào dưới đây?", opts: { A: "Trách nhiệm trung thực.", B: "Trách nhiệm nhân văn.", C: "Trách nhiệm pháp lí.", D: "Trách nhiệm kinh tế." }, ans: "B" },
+        { id: "I.15", part: "p1", type: "mcq", q: "Nội dung nào dưới đây không thể hiện vai trò của bảo hiểm đối với sự phát triển kinh tế - xã hội?", opts: { A: "Huy động vốn dài hạn.", B: "Thúc đẩy tín dụng đen.", C: "Ổn định tài chính cá nhân.", D: "Giảm lao động thất nghiệp." }, ans: "B" },
+        { id: "I.16", part: "p1", type: "mcq", q: "Thực hiện tốt trách nhiệm xã hội sẽ đem lại lợi ích nào dưới đây đối với doanh nghiệp?", opts: { A: "Xây dựng thương hiệu tích cực.", B: "Giảm khả năng cạnh tranh.", C: "Được nhà nước hỗ trợ thuế.", D: "Thúc đẩy nguy cơ phá sản." }, ans: "A" },
+        { id: "I.17", part: "p1", type: "mcq", q: "Nhận định nào dưới đây là không đúng khi nói về ý nghĩa của việc lập kế hoạch kinh doanh?", opts: { A: "Giúp doanh nghiệp đạt được mục tiêu kinh doanh.", B: "Tăng lợi nhuận kinh doanh ngay lập tức.", C: "Tăng khả năng huy động vốn cho doanh nghiệp.", D: "Duy trì thị trường và xây dựng quan hệ tốt với khách hàng." }, ans: "B" },
+        { id: "I.18", part: "p1", type: "mcq", q: "Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp đối với xã hội?", opts: { A: "Giúp ổn định cuộc sống cộng đồng.", B: "Tăng lợi thế cạnh tranh cho doanh nghiệp.", C: "Góp phần bảo vệ môi trường sống.", D: "Hỗ trợ giải quyết những khó khăn của cộng đồng." }, ans: "B" },
+        { id: "I.19", part: "p1", type: "mcq", q: "Trách nhiệm xã hội của doanh nghiệp là toàn bộ trách nhiệm bắt buộc và tự nguyện mà doanh nghiệp thực hiện đối với", opts: { A: "cá nhân.", B: "gia đình.", C: "xã hội.", D: "địa phương." }, ans: "C" },
+        { id: "I.20", part: "p1", type: "mcq", q: "Yếu tố nào dưới đây là chỉ tiêu của phát triển kinh tế?", opts: { A: "Mức sống bình dân.", B: "Tiến bộ xã hội.", C: "Cơ cấu dòng tiền.", D: "Tăng trưởng dân số." }, ans: "B" },
+        { id: "I.21", part: "p1", type: "mcq", q: "Khi tham gia vào quá trình hội nhập kinh tế quốc tế, hình thức hội nhập song phương là quá trình liên kết và hợp tác giữa", opts: { A: "bốn quốc gia.", B: "nhiều quốc gia.", C: "ba quốc gia.", D: "hai quốc gia." }, ans: "D" },
+        { id: "I.22", part: "p1", type: "mcq", q: "Nhà nước có chính sách để hỗ trợ đẩy mạnh xuất khẩu lao động là góp phần thực hiện chính sách an sinh xã hội nào dưới đây?", opts: { A: "Chính sách hỗ trợ thu nhập.", B: "Chính sách trợ giúp xã hội.", C: "Chính sách bảo hiểm xã hội.", D: "Chính sách giải quyết việc làm." }, ans: "D" },
+        { id: "I.23", part: "p1", type: "mcq", q: "Nội dung nào dưới đây không thể hiện vai trò và tác dụng to lớn của hội nhập kinh tế quốc tế đối với mỗi quốc gia?", opts: { A: "Thu hút vốn đầu tư.", B: "Mở rộng thị trường.", C: "Mở rộng biên giới.", D: "Tạo nhiều việc làm." }, ans: "C" },
+        { id: "I.24", part: "p1", type: "mcq", q: "Đối với mỗi quốc gia, chính sách an sinh xã hội có vai trò như thế nào đối với Nhà nước?", opts: { A: "Thủ đoạn chính trị.", B: "Chính sách tiền tệ.", C: "Phương tiện điều hành.", D: "Công cụ quản lý." }, ans: "D" },
+        { id: "I.25", part: "p1", type: "mcq", q: "Khi lập kế hoạch kinh doanh, bước nào sau đây chủ thể kinh doanh cần đánh giá sự phù hợp của sản phẩm, dịch vụ kinh doanh, khách hàng, đối thủ cạnh tranh, điểm mạnh, điểm yếu so với đối thủ cạnh tranh?", opts: { A: "Xác định mục tiêu kinh doanh.", B: "Đánh giá cơ hội, rủi ro và biện pháp xử lí.", C: "Phân tích điều kiện thực hiện ý tưởng.", D: "Xác định chiến lược kinh doanh." }, ans: "C" },
+        { id: "I.26", part: "p1", type: "mcq", q: "Theo quy định của pháp luật, khi tiến hành kinh doanh, mọi doanh nghiệp đều phải thực hiện nghĩa vụ tuân thủ pháp luật về môi trường là thực hiện trách nhiệm xã hội của doanh nghiệp ở hình thức nào dưới đây?", opts: { A: "Trách nhiệm kinh tế.", B: "Trách nhiệm pháp lý.", C: "Trách nhiệm kinh doanh.", D: "Trách nhiệm từ thiện." }, ans: "B" },
+        { id: "I.27", part: "p1", type: "mcq", q: "Bước khởi đầu trong việc lập kế hoạch kinh doanh là các chủ thể phải xác định được", opts: { A: "ý tưởng kinh doanh.", B: "chiến lược kinh doanh.", C: "các rủi ro gặp phải.", D: "mục tiêu kinh doanh." }, ans: "A" },
+        { id: "I.28", part: "p1", type: "mcq", q: "Loại hình bảo hiểm nào dưới đây nhằm bù đắp một phần thu nhập, hỗ trợ học nghề, duy trì và tìm kiếm việc làm cho người lao động khi bị mất việc làm trên cơ sở đóng góp vào quỹ bảo hiểm theo quy định?", opts: { A: "Bảo hiểm y tế.", B: "Bảo hiểm con người.", C: "Bảo hiểm thất nghiệp.", D: "Bảo hiểm xã hội." }, ans: "C" },
+        { id: "I.29", part: "p1", type: "mcq", q: "Nhận thấy tỉnh B có nhu cầu lớn về các sản phẩm gỗ nhân tạo do có nhiều khu công nghiệp lớn chuẩn bị đi vào hoạt động. Công ty A đã quyết định lên kế hoạch mở rộng thị trường sang tỉnh B. Công ty A đã phân tích các điều kiện kinh doanh ở nội dung nào dưới đây?", opts: { A: "Sản phẩm.", B: "Thị trường.", C: "Tài chính.", D: "Khách hàng." }, ans: "B" },
+        { id: "I.30", part: "p1", type: "mcq", q: "Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp?", opts: { A: "Bảo vệ môi trường sống.", B: "Tránh rủi ro và khủng hoảng.", C: "Gây thiệt hại người tiêu dùng.", D: "Tăng năng suất lao động." }, ans: "C" }
+    ];
+
+    const GDKT_P2_DATA = [
+        { id: "II.1", part: "p2", type: "tf", passage: PASSAGE_1, items: [
+            { k: "a", t: "Gia nhập WTO là biểu hiện của hình thức hội nhập toàn cầu.", ans: true },
+            { k: "b", t: "Xuất khẩu hàng hóa của Việt Nam đạt gần 400 tỷ đô la Mỹ là phù hợp với dịch vụ thu ngoại tệ.", ans: false },
+            { k: "c", t: "GDP tăng trưởng cao, xuất khẩu đạt tỷ trọng lớn có nguyên nhân từ chính sách hội nhập kinh tế của Việt Nam.", ans: true },
+            { k: "d", t: "Năm 2023, GDP của Việt Nam tăng thêm khoảng 4.000 tỷ đô la Mỹ tương ứng với mức tăng 6,5%.", ans: false }
+        ]},
+        { id: "II.2", part: "p2", type: "tf", passage: PASSAGE_1, items: [
+            { k: "a", t: "Gia nhập WTO là biểu hiện của hình thức hội nhập khu vực.", ans: false },
+            { k: "b", t: "Xuất khẩu hàng hóa của Việt Nam đạt gần 400 tỷ đô la Mỹ là phù hợp với hoạt động đầu tư quốc tế.", ans: false },
+            { k: "c", t: "GDP tăng trưởng cao, xuất khẩu đạt tỷ trọng lớn có nguyên nhân từ chính sách hội nhập kinh tế của Việt Nam.", ans: true },
+            { k: "d", t: "Năm 2023, GDP của Việt Nam tăng 6,5% tương ứng với mức tăng khoảng 4.000 tỷ đô la Mỹ.", ans: false }
+        ]},
+        { id: "II.3", part: "p2", type: "tf", passage: PASSAGE_2, items: [
+            { k: "a", t: "Chị M được hưởng trợ cấp thôi việc từ công ty X vừa thể hiện trách nhiệm kinh tế vừa thể hiện trách nhiệm pháp lý của doanh nghiệp.", ans: true },
+            { k: "b", t: "Sau 10 năm đóng bảo hiểm xã hội ngoài trợ cấp thất nghiệp chị M đủ điều kiện hưởng trợ cấp hưu trí hàng tháng.", ans: false },
+            { k: "c", t: "Việc chị M cung cấp dịch vụ giúp việc với mức giá hợp lý, đảm bảo chất lượng và sự hài lòng của khách hàng thể hiện trách nhiệm đạo đức của doanh nghiệp.", ans: true },
+            { k: "d", t: "Chị M xác định ý tưởng kinh doanh đó là loại hình dịch vụ giúp việc theo giờ.", ans: true }
+        ]},
+        { id: "II.4", part: "p2", type: "tf", passage: PASSAGE_2, items: [
+            { k: "a", t: "Công ty X có trách nhiệm chi trả trợ cấp thôi việc cho chị M vì chị đã gắn bó với công ty được 10 năm.", ans: true },
+            { k: "b", t: "Với 10 năm tham gia bảo hiểm xã hội, chị M chỉ được nhận trợ cấp thất nghiệp, chưa đủ điều kiện hưởng chế độ hưu trí.", ans: true },
+            { k: "c", t: "Việc chị M thành lập mô hình dịch vụ giúp việc gia đình để đáp ứng nhu cầu của khách hàng và tạo thu nhập cho người lao động thể hiện trách nhiệm kinh tế của doanh nghiệp.", ans: true },
+            { k: "d", t: "Đánh giá đúng nhu cầu của thị trường về dịch vụ giúp việc theo giờ là bước xác định chiến lược kinh doanh của chị M.", ans: false }
+        ]},
+        { id: "II.5", part: "p2", type: "tf", passage: PASSAGE_3, items: [
+            { k: "a", t: "Các bạn sinh viên đã xác định mục tiêu kinh doanh là khởi nghiệp mở quán café.", ans: false },
+            { k: "b", t: "Việc xác định đối tượng khách hàng chính là các bạn sinh viên thể hiện bước phân tích các điều kiện thực hiện ý tưởng kinh doanh.", ans: true },
+            { k: "c", t: "Chưa phân tích đúng điều kiện thực hiện ý tưởng kinh doanh và chưa có chiến lược kinh doanh bài bản là nguyên nhân dẫn đến việc kinh doanh thất bại.", ans: true },
+            { k: "d", t: "Để thu hút khách hàng và tăng doanh thu, nhóm sinh viên có thể quảng cáo chất lượng cà phê cao hơn thực tế nhằm tạo lợi thế cạnh tranh với các quán khác.", ans: false }
+        ]},
+        { id: "II.6", part: "p2", type: "tf", passage: PASSAGE_3, items: [
+            { k: "a", t: "Thông qua việc khởi nghiệp để có thêm thu nhập giúp bố mẹ và trang trải chi phí học tập là bước phân tích các điều kiện thực hiện ý tưởng kinh doanh.", ans: false },
+            { k: "b", t: "Chỉ hướng tới đối tượng sinh viên khi tiến hành kinh doanh là chưa phân tích đầy đủ các điều kiện thực hiện ý tưởng kinh doanh.", ans: true },
+            { k: "c", t: "Nguyên nhân thất bại của nhóm các bạn sinh viên bắt nguồn từ việc thiếu vốn để duy trì quán và cạnh tranh với các đối thủ.", ans: false },
+            { k: "d", t: "Khi quán cà phê gặp khó khăn và phải đóng cửa, nhóm sinh viên vẫn cần có trách nhiệm thanh toán tiền thuê mặt bằng theo thỏa thuận và giải quyết các nghĩa vụ với đối tác.", ans: true }
+        ]},
+        { id: "II.7", part: "p2", type: "tf", passage: PASSAGE_4, items: [
+            { k: "a", t: "Sản xuất các sản phẩm an toàn cho sức khỏe người tiêu dùng vừa là trách nhiệm xã hội vừa là chiến lược kinh doanh của công ty Y.", ans: true },
+            { k: "b", t: "Việc tổ chức các khóa đào tạo kỹ năng cho công nhân là trách nhiệm nhân văn của doanh nghiệp.", ans: false },
+            { k: "c", t: "Đầu tư công nghệ để nâng cao chất lượng sản phẩm là trách nhiệm pháp lý của doanh nghiệp.", ans: false },
+            { k: "d", t: "Bà H quyết định huy động vốn từ các nhà đầu tư bên ngoài để mở rộng công ty là bước xác định chiến lược kinh doanh của công ty.", ans: true }
+        ]},
+        { id: "II.8", part: "p2", type: "tf", passage: PASSAGE_4, items: [
+            { k: "a", t: "Sản xuất các sản phẩm an toàn cho sức khỏe người tiêu dùng vừa thể hiện trách nhiệm kinh tế của doanh nghiệp vừa là bước xác định chiến lược kinh doanh của công ty Y.", ans: true },
+            { k: "b", t: "Việc chú trọng chăm sóc sức khỏe cho người lao động là trách nhiệm nhân văn của doanh nghiệp.", ans: false },
+            { k: "c", t: "Đầu tư công nghệ để nâng cao chất lượng sản phẩm là trách nhiệm pháp lý của doanh nghiệp.", ans: false },
+            { k: "d", t: "Bà H quyết định chuyển đổi công ty thành công ty cổ phần nhằm thu hút thêm nguồn lực tài chính là bước xác định chiến lược kinh doanh của công ty.", ans: true }
+        ]}
+    ];
+
+    const SUBJECTS = {
+        sinh: {
+            id: 'sinh',
+            name: 'Sinh học 12',
+            subtitle: '101 câu trắc nghiệm (1 - 99, gồm 69a, 69b, 69c)',
+            gradient: 'from-emerald-600 to-teal-600',
+            questions: SINH_DATA
+        },
+        su: {
+            id: 'su',
+            name: 'Lịch sử 12',
+            subtitle: '35 câu trắc nghiệm (ASEAN & Cách mạng tháng Tám)',
+            gradient: 'from-amber-600 to-orange-600',
+            questions: SU_DATA
+        },
+        gdkt: {
+            id: 'gdkt',
+            name: 'GDKT&PL 12',
+            subtitle: '30 câu nhiều lựa chọn + 8 câu Đúng/Sai',
+            gradient: 'from-blue-600 to-indigo-600',
+            questions: [...GDKT_P1_DATA, ...GDKT_P2_DATA]
+        }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+        subjectId: null,
+        mode: 'practice', // 'practice' | 'exam'
+        part: 'all',      // 'all' | 'p1' | 'p2' (for GDKT)
+        questions: [],
+        answers: {},      // { [qIndex]: 'A' | { a: true, b: false, ... } }
+        currentIndex: 0,
+        timerSeconds: 0,
+        timerInterval: null,
+        isSubmitted: false,
+        filterWrongOnly: false,
+        elapsedSeconds: 0
+    };
+
+    // Helper: Format Biology notation like I^A, X^a, Y^b
+    function formatBioText(text) {
+        if (!text) return '';
+        return text.replace(/([IXY])\^([A-Za-z0-9]+)/g, '$1<sup>$2</sup>');
+    }
+
+    function showView(viewId) {
+        ['view-home', 'view-config', 'view-quiz', 'view-result'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(viewId).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        lucide.createIcons();
+    }
+
+    function updateNavActive() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.className = 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        });
+        if (state.subjectId) {
+            const active = document.getElementById(`nav-${state.subjectId}`);
+            if (active) {
+                active.className = 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm';
+            }
+        }
+    }
+
+    function stopTimer() {
+        if (state.timerInterval) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+        }
+    }
+
+    function formatTime(sec) {
+        const m = Math.floor(sec / 60).toString().padStart(2, '0');
+        const s = (sec % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+    }
+
+    // =========================================================================
+    // NAVIGATION & CONFIG
+    // =========================================================================
+    function goHome() {
+        stopTimer();
+        state.subjectId = null;
+        updateNavActive();
+        showView('view-home');
+    }
+
+    function selectSubject(id) {
+        stopTimer();
+        state.subjectId = id;
+        state.mode = 'practice';
+        state.part = 'all';
+        updateNavActive();
+
+        const subj = SUBJECTS[id];
+        document.getElementById('config-title').textContent = subj.name;
+        document.getElementById('config-subtitle').textContent = subj.subtitle;
+        document.getElementById('config-header').className = `p-6 sm:p-8 text-white bg-gradient-to-r ${subj.gradient}`;
+
+        // Toggle GDKT part selection
+        const gdktParts = document.getElementById('config-gdkt-parts');
+        if (id === 'gdkt') {
+            gdktParts.classList.remove('hidden');
+            setPart('all');
+        } else {
+            gdktParts.classList.add('hidden');
+        }
+
+        setMode('practice');
+        populateCountSelect();
+        showView('view-config');
+    }
+
+    function setMode(mode) {
+        state.mode = mode;
+        const btnP = document.getElementById('btn-mode-practice');
+        const btnE = document.getElementById('btn-mode-exam');
+        const timeWrap = document.getElementById('config-time-wrapper');
+
+        if (mode === 'practice') {
+            btnP.className = 'p-4 rounded-xl border-2 text-left transition-all border-indigo-600 bg-indigo-50/50';
+            btnE.className = 'p-4 rounded-xl border-2 text-left transition-all border-slate-200 hover:border-slate-300';
+            timeWrap.classList.add('hidden');
+        } else {
+            btnE.className = 'p-4 rounded-xl border-2 text-left transition-all border-indigo-600 bg-indigo-50/50';
+            btnP.className = 'p-4 rounded-xl border-2 text-left transition-all border-slate-200 hover:border-slate-300';
+            timeWrap.classList.remove('hidden');
+        }
+    }
+
+    function setPart(part) {
+        state.part = part;
+        document.querySelectorAll('.part-btn').forEach(b => {
+            b.className = 'part-btn p-3 rounded-xl border-2 text-sm font-semibold transition-all border-slate-200 text-slate-700';
+        });
+        const active = document.getElementById(`btn-part-${part}`);
+        if (active) {
+            active.className = 'part-btn p-3 rounded-xl border-2 text-sm font-semibold transition-all border-indigo-600 bg-indigo-50 text-indigo-700';
+        }
+        populateCountSelect();
+    }
+
+    function getPoolQuestions() {
+        const subj = SUBJECTS[state.subjectId];
+        if (state.subjectId !== 'gdkt') return [...subj.questions];
+        if (state.part === 'p1') return [...GDKT_P1_DATA];
+        if (state.part === 'p2') return [...GDKT_P2_DATA];
+        return [...GDKT_P1_DATA, ...GDKT_P2_DATA];
+    }
+
+    function populateCountSelect() {
+        const pool = getPoolQuestions();
+        const select = document.getElementById('select-count');
+        select.innerHTML = `<option value="all">Làm toàn bộ (${pool.length} câu)</option>`;
+        [10, 20, 30, 40, 50].forEach(n => {
+            if (n < pool.length) {
+                select.innerHTML += `<option value="${n}">${n} câu</option>`;
+            }
+        });
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE
+    // =========================================================================
+    function startQuiz() {
+        let pool = getPoolQuestions();
+        const shuffle = document.getElementById('toggle-shuffle').checked;
+        if (shuffle) {
+            pool = pool.sort(() => Math.random() - 0.5);
+        }
+
+        const countVal = document.getElementById('select-count').value;
+        if (countVal !== 'all') {
+            pool = pool.slice(0, parseInt(countVal));
+        }
+
+        state.questions = pool;
+        state.answers = {};
+        state.currentIndex = 0;
+        state.isSubmitted = false;
+        state.filterWrongOnly = false;
+        state.elapsedSeconds = 0;
+
+        // Timer setup
+        stopTimer();
+        if (state.mode === 'exam') {
+            const mins = parseInt(document.getElementById('select-time').value);
+            state.timerSeconds = mins * 60;
+            document.getElementById('quiz-timer').textContent = formatTime(state.timerSeconds);
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds--;
+                state.elapsedSeconds++;
+                document.getElementById('quiz-timer').textContent = formatTime(Math.max(0, state.timerSeconds));
+                if (state.timerSeconds <= 60) {
+                    document.getElementById('quiz-timer-box').classList.add('bg-rose-100', 'text-rose-700');
+                }
+                if (state.timerSeconds <= 0) {
+                    stopTimer();
+                    finishAndScore();
+                }
+            }, 1000);
+        } else {
+            state.timerSeconds = 0;
+            document.getElementById('quiz-timer-box').classList.remove('bg-rose-100', 'text-rose-700');
+            document.getElementById('quiz-timer').textContent = '00:00';
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds++;
+                state.elapsedSeconds++;
+                document.getElementById('quiz-timer').textContent = formatTime(state.timerSeconds);
+            }, 1000);
+        }
+
+        // UI Labels
+        document.getElementById('quiz-subject-name').textContent = SUBJECTS[state.subjectId].name;
+        const badge = document.getElementById('quiz-mode-badge');
+        badge.textContent = state.mode === 'exam' ? 'Thi thử' : 'Luyện tập';
+        badge.className = state.mode === 'exam'
+            ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700'
+            : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+
+        document.getElementById('btn-filter-wrong').classList.toggle('hidden', state.mode === 'exam');
+        document.getElementById('btn-submit-quiz').textContent = state.mode === 'exam' ? 'Nộp bài' : 'Kết thúc & Xem điểm';
+
+        renderQuestion();
+        renderPalette();
+        updateProgressText();
+        showView('view-quiz');
+    }
+
+    function isQuestionAnswered(idx) {
+        const q = state.questions[idx];
+        const ans = state.answers[idx];
+        if (!ans) return false;
+        if (q.type === 'mcq') return typeof ans === 'string';
+        // tf
+        return ['a', 'b', 'c', 'd'].some(k => typeof ans[k] === 'boolean');
+    }
+
+    function isQuestionCorrect(idx) {
+        const q = state.questions[idx];
+        const ans = state.answers[idx];
+        if (!ans) return false;
+        if (q.type === 'mcq') return ans === q.ans;
+        return q.items.every(item => ans[item.k] === item.ans);
+    }
+
+    function isQuestionWrong(idx) {
+        if (!isQuestionAnswered(idx)) return false;
+        return !isQuestionCorrect(idx);
+    }
+
+    function updateProgressText() {
+        const done = state.questions.filter((_, i) => isQuestionAnswered(i)).length;
+        document.getElementById('quiz-progress-text').textContent = `Đã làm: ${done} / ${state.questions.length} câu`;
+    }
+
+    function renderQuestion() {
+        const q = state.questions[state.currentIndex];
+        const container = document.getElementById('question-container');
+        const showFeedback = (state.mode === 'practice' && isQuestionAnswered(state.currentIndex)) || state.isSubmitted;
+        const userAns = state.answers[state.currentIndex];
+
+        let html = `
+            <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                    Câu ${state.currentIndex + 1} / ${state.questions.length} <span class="text-slate-400">• Gốc #${q.id}</span>
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${q.type === 'tf' ? 'bg-purple-50 text-purple-700' : 'bg-blue-50 text-blue-700'}">
+                    ${q.type === 'tf' ? 'Trắc nghiệm Đúng / Sai' : 'Chọn 1 đáp án đúng'}
+                </span>
+            </div>
+        `;
+
+        if (q.type === 'mcq') {
+            html += `<h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">${formatBioText(q.q)}</h3>`;
+            html += `<div class="space-y-3">`;
+            ['A', 'B', 'C', 'D'].forEach(key => {
+                if (!q.opts[key]) return;
+                const isSelected = userAns === key;
+                const isCorrect = key === q.ans;
+                let cls = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-800';
+                let badgeCls = 'bg-slate-100 text-slate-700';
+
+                if (showFeedback) {
+                    if (isCorrect) {
+                        cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500';
+                        badgeCls = 'bg-emerald-500 text-white';
+                    } else if (isSelected && !isCorrect) {
+                        cls = 'border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500';
+                        badgeCls = 'bg-rose-500 text-white';
+                    } else {
+                        cls = 'border-slate-200 bg-slate-50 text-slate-400 opacity-80';
+                    }
+                } else if (isSelected) {
+                    cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 ring-1 ring-indigo-600';
+                    badgeCls = 'bg-indigo-600 text-white';
+                }
+
+                html += `
+                    <button onclick="selectMCQ('${key}')" ${state.isSubmitted ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${cls}">
+                        <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-sm ${badgeCls}">${key}</span>
+                        <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${formatBioText(q.opts[key])}</span>
+                    </button>
+                `;
+            });
+            html += `</div>`;
+
+            if (showFeedback) {
+                const ok = userAns === q.ans;
+                html += `
+                    <div class="mt-5 p-4 rounded-xl flex items-center gap-3 ${ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}">
+                        <i data-lucide="${ok ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5 shrink-0"></i>
+                        <div class="text-sm font-medium">
+                            ${ok ? 'Chính xác!' : `Chưa đúng. Đáp án đúng là <strong>${q.ans}</strong>.`}
+                        </div>
+                    </div>
+                `;
+            }
+        } else {
+            // TRUE / FALSE QUESTION (GDKT&PL Phần II)
+            html += `
+                <div class="bg-slate-50 border-l-4 border-purple-500 rounded-r-xl p-4 mb-5">
+                    <div class="text-xs font-bold uppercase text-purple-700 mb-1">Đọc đoạn thông tin sau:</div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${q.passage}</p>
+                </div>
+                <div class="space-y-3">
+            `;
+            const tfAns = userAns || {};
+            q.items.forEach(item => {
+                const picked = tfAns[item.k]; // true, false, or undefined
+                const itemFeedback = (state.mode === 'practice' && typeof picked === 'boolean') || state.isSubmitted;
+                const isRight = picked === item.ans;
+
+                html += `
+                    <div class="p-4 rounded-xl border ${itemFeedback ? (isRight ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40') : 'border-slate-200 bg-white'}">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p class="text-sm font-medium text-slate-800 flex-1">
+                                <span class="font-bold text-indigo-600 uppercase mr-1">${item.k})</span> ${item.t}
+                            </p>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="selectTF('${item.k}', true)" ${state.isSubmitted ? 'disabled' : ''} class="px-4 py-1.5 rounded-lg text-xs font-bold border-2 transition-all ${picked === true ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'}">Đúng</button>
+                                <button onclick="selectTF('${item.k}', false)" ${state.isSubmitted ? 'disabled' : ''} class="px-4 py-1.5 rounded-lg text-xs font-bold border-2 transition-all ${picked === false ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'}">Sai</button>
+                            </div>
+                        </div>
+                        ${itemFeedback ? `
+                            <div class="mt-2 text-xs font-semibold ${isRight ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${isRight ? '✓ Chính xác' : `✗ Chưa đúng — Đáp án: ${item.ans ? 'Đúng' : 'Sai'}`}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            html += `</div>`;
+        }
+
+        container.innerHTML = html;
+
+        // Nav button states
+        document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+        document.getElementById('btn-next').disabled = state.currentIndex === state.questions.length - 1;
+        lucide.createIcons();
+    }
+
+    function selectMCQ(key) {
+        if (state.isSubmitted) return;
+        state.answers[state.currentIndex] = key;
+        renderQuestion();
+        renderPalette();
+        updateProgressText();
+    }
+
+    function selectTF(itemKey, val) {
+        if (state.isSubmitted) return;
+        if (!state.answers[state.currentIndex]) {
+            state.answers[state.currentIndex] = {};
+        }
+        state.answers[state.currentIndex][itemKey] = val;
+        renderQuestion();
+        renderPalette();
+        updateProgressText();
+    }
+
+    function renderPalette() {
+        const html = state.questions.map((q, idx) => {
+            if (state.filterWrongOnly && !isQuestionWrong(idx)) return '';
+            const answered = isQuestionAnswered(idx);
+            const showResult = (state.mode === 'practice' && answered) || state.isSubmitted;
+            const correct = showResult && isQuestionCorrect(idx);
+            const wrong = showResult && answered && !correct;
+            const active = idx === state.currentIndex;
+
+            let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+            if (showResult && correct) cls = 'bg-emerald-500 text-white border-emerald-600';
+            else if (showResult && wrong) cls = 'bg-rose-500 text-white border-rose-600';
+            else if (answered) cls = 'bg-indigo-600 text-white border-indigo-700';
+
+            if (active) cls += ' ring-2 ring-offset-2 ring-indigo-500';
+
+            return `<button onclick="jumpTo(${idx})" class="h-10 rounded-lg border font-bold text-xs transition-all ${cls}">${idx + 1}</button>`;
+        }).join('');
+
+        document.getElementById('question-palette').innerHTML = html || '<p class="col-span-5 text-xs text-slate-500 text-center py-4">Không có câu sai nào!</p>';
+        document.getElementById('mobile-question-palette').innerHTML = html || '<p class="col-span-5 text-xs text-slate-500 text-center py-4">Không có câu sai nào!</p>';
+        document.getElementById('palette-count').textContent = `${state.questions.length} câu`;
+    }
+
+    function jumpTo(idx) {
+        state.currentIndex = idx;
+        renderQuestion();
+        renderPalette();
+        document.getElementById('mobile-palette-modal').classList.add('hidden');
+    }
+
+    function prevQuestion() {
+        if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuestion();
+            renderPalette();
+        }
+    }
+
+    function nextQuestion() {
+        if (state.currentIndex < state.questions.length - 1) {
+            state.currentIndex++;
+            renderQuestion();
+            renderPalette();
+        }
+    }
+
+    function toggleFilterWrong() {
+        state.filterWrongOnly = !state.filterWrongOnly;
+        const btn = document.getElementById('btn-filter-wrong');
+        btn.classList.toggle('bg-rose-600', state.filterWrongOnly);
+        btn.classList.toggle('text-white', state.filterWrongOnly);
+        renderPalette();
+    }
+
+    function toggleMobilePalette() {
+        document.getElementById('mobile-palette-modal').classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // SCORING & MODALS
+    // =========================================================================
+    function showModal(title, message, onConfirm) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-message').textContent = message;
+        const btn = document.getElementById('modal-confirm-btn');
+        btn.onclick = () => {
+            closeModal();
+            onConfirm();
+        };
+        document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function confirmExitQuiz() {
+        if (state.isSubmitted) {
+            selectSubject(state.subjectId);
+            return;
+        }
+        showModal('Thoát bài làm?', 'Tiến độ hiện tại của bạn sẽ không được lưu.', () => {
+            stopTimer();
+            selectSubject(state.subjectId);
+        });
+    }
+
+    function submitQuiz() {
+        if (state.isSubmitted) {
+            showView('view-result');
+            return;
+        }
+        const done = state.questions.filter((_, i) => isQuestionAnswered(i)).length;
+        const msg = done < state.questions.length
+            ? `Bạn mới làm ${done}/${state.questions.length} câu. Bạn có chắc muốn nộp bài ngay không?`
+            : 'Bạn đã hoàn thành tất cả câu hỏi. Nộp bài để xem điểm?';
+        showModal('Xác nhận nộp bài', msg, finishAndScore);
+    }
+
+    function finishAndScore() {
+        stopTimer();
+        state.isSubmitted = true;
+
+        let totalScore = 0;
+        let maxPossible = 0;
+        let fullCorrectCount = 0;
+
+        // Calculate using Ministry of Education rules for TF questions:
+        // 1 right = 0.1, 2 right = 0.25, 3 right = 0.5, 4 right = 1.0
+        const tfPointsMap = [0, 0.1, 0.25, 0.5, 1.0];
+
+        const hasTF = state.questions.some(q => q.type === 'tf');
+        state.questions.forEach((q, idx) => {
+            const ans = state.answers[idx];
+            if (q.type === 'mcq') {
+                const weight = hasTF ? 0.25 : 1;
+                maxPossible += weight;
+                if (ans === q.ans) {
+                    totalScore += weight;
+                    fullCorrectCount++;
+                }
+            } else {
+                maxPossible += 1.0;
+                if (ans) {
+                    let rightCount = 0;
+                    q.items.forEach(item => {
+                        if (ans[item.k] === item.ans) rightCount++;
+                    });
+                    totalScore += tfPointsMap[rightCount];
+                    if (rightCount === 4) fullCorrectCount++;
+                }
+            }
+        });
+
+        const score10 = maxPossible > 0 ? (totalScore / maxPossible) * 10 : 0;
+
+        document.getElementById('result-score').textContent = score10.toFixed(2);
+        document.getElementById('res-total').textContent = state.questions.length;
+        document.getElementById('res-correct').textContent = fullCorrectCount;
+        document.getElementById('res-wrong').textContent = state.questions.length - fullCorrectCount;
+        document.getElementById('res-time').textContent = formatTime(state.elapsedSeconds);
+
+        showView('view-result');
+    }
+
+    function reviewQuiz() {
+        state.currentIndex = 0;
+        renderQuestion();
+        renderPalette();
+        showView('view-quiz');
+    }
+
+    function retryQuiz() {
+        startQuiz();
+    }
+
+    // Init icons on load
+    window.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+    });
+    </script>
+</body>
+</html>
