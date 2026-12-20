@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập KTCK1 - Lớp 12 (Sinh học, Lịch sử, GDKT&PL)</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header {
+    background: #1e293b; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .timer-box {
+    background: #334155; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; gap: 6px; font-size: 0.95rem;
+  }
+  .timer-box.warn { background: #b91c1c; }
+  .container { max-width: 960px; margin: 20px auto; padding: 0 16px 60px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 10px 16px;
+    border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: all 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px;
+  }
+  .mode-group, .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+    color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: all 0.15s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-active { background: #dbeafe; border-color: var(--primary); color: var(--primary-dark); }
+  .score-banner {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-bottom: 18px;
+    display: none; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  }
+  .score-banner.show { display: flex; }
+  .score-big { font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); }
+  .section-title {
+    margin: 24px 0 12px; padding: 10px 14px; background: #e2e8f0; border-radius: 8px;
+    font-weight: 700; font-size: 1rem;
+  }
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .q-card.correct-card { border-color: #86efac; }
+  .q-card.wrong-card { border-color: #fca5a5; }
+  .q-header { font-weight: 600; margin-bottom: 12px; font-size: 1rem; }
+  .q-num { color: var(--primary); font-weight: 700; margin-right: 4px; }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 640px) { .opts { grid-template-columns: 1fr 1fr; } }
+  .opt-btn {
+    text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: #fff; cursor: pointer; font-size: 0.94rem; transition: all 0.12s; display: flex; gap: 8px;
+  }
+  .opt-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .opt-btn.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+  .opt-btn.is-correct { background: var(--success-bg); border-color: var(--success); color: #14532d; font-weight: 600; }
+  .opt-btn.is-wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+  .opt-label { font-weight: 700; min-width: 18px; }
+  .passage {
+    background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 6px;
+    margin-bottom: 12px; font-size: 0.94rem; color: #334155;
+  }
+  .tf-item {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px;
+  }
+  .tf-text { flex: 1; min-width: 240px; font-size: 0.94rem; }
+  .tf-btns { display: flex; gap: 6px; }
+  .tf-btn {
+    padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border); background: #fff;
+    cursor: pointer; font-weight: 600; font-size: 0.85rem;
+  }
+  .tf-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tf-btn.is-correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+  .tf-btn.is-wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+  .tf-feedback { font-size: 0.82rem; font-weight: 600; width: 100%; margin-top: 2px; }
+  .tf-feedback.ok { color: var(--success); }
+  .tf-feedback.no { color: var(--danger); }
+  .sticky-footer {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
+    padding: 10px 16px; display: flex; justify-content: center; gap: 12px; z-index: 40;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">📘 Ôn Tập KTCK1 Lớp 12 (2026–2027)</div>
+    <div class="timer-box" id="timerBox">⏱ <span id="timerText">00:00</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchSubject('sinh')">🧬 Sinh học 12 (101 câu)</button>
+    <button class="tab-btn" onclick="switchSubject('su')">🏛️ Lịch sử 12 (35 câu)</button>
+    <button class="tab-btn" onclick="switchSubject('gdkt')">⚖️ GDKT&amp;PL 12 (30 TN + 8 Đ/S)</button>
+  </div>
+
+  <div class="controls">
+    <div class="mode-group">
+      <button class="btn btn-active" id="btnPractice" onclick="switchMode('practice')">Luyện trắc nghiệm</button>
+      <button class="btn" id="btnExam" onclick="switchMode('exam')">Luyện thi thử (tính điểm)</button>
+    </div>
+    <div class="filter-group">
+      <button class="btn" id="btnFilterWrong" onclick="toggleFilterWrong()">Lọc câu sai</button>
+      <button class="btn" onclick="resetCurrent()">Làm lại</button>
+      <button class="btn btn-success" id="btnSubmit" onclick="submitExam()" style="display:none;">Nộp bài &amp; Chấm điểm</button>
+    </div>
+  </div>
+
+  <div class="score-banner" id="scoreBanner">
+    <div>
+      <div style="font-weight:700; font-size:1.05rem;">Kết quả bài thi thử</div>
+      <div id="scoreDetail" style="color:var(--muted); font-size:0.93rem;"></div>
+    </div>
+    <div class="score-big" id="scoreBig">0.00 / 10</div>
+  </div>
+
+  <div id="quizContent"></div>
+</div>
+
+<div class="sticky-footer">
+  <span id="progressText" style="align-self:center; font-weight:600; color:var(--muted); font-size:0.9rem;">Đã làm: 0</span>
+  <button class="btn btn-primary" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆ Lên đầu</button>
+</div>
+
+<script>
+const DATA = {
+  sinh: { name: "Sinh học 12", examMinutes: 50, mc: [{"id": "1", "q": "Thành phần cấu tạo chủ yếu của nhiễm sắc thể ở sinh vật nhân thực là:", "opts": ["RNA mạch đơn và protein histon.", "RNA mạch kép và protein histon.", "DNA mạch đơn và protein histon.", "DNA mạch kép và protein histon."], "ans": "D"}, {"id": "2", "q": "Đơn vị cấu trúc cơ bản của nhiễm sắc thể ở sinh vật nhân thực là:", "opts": ["Protein histon.", "Amino acid.", "Nucleotide.", "Nucleosome."], "ans": "D"}, {"id": "3", "q": "Khi nói về nhiễm sắc thể ở tế bào nhân thực, phát biểu nào sau đây là đúng?", "opts": ["Nhiễm sắc thể là vật chất di truyền ở cấp độ phân tử.", "Thành phần hoá học chủ yếu của nhiễm sắc thể là RNA và protein.", "Đơn vị cấu trúc cơ bản của nhiễm sắc thể là nucleotide.", "Cấu trúc cuộn xoắn nhiều bậc đảm bảo cho sự phân li, tổ hợp các nhiễm sắc thể trong quá trình phân bào."], "ans": "D"}, {"id": "4", "q": "Khi nói về nhiễm sắc thể ở tế bào nhân thực, phát biểu nào sau đây là không đúng?", "opts": ["Nhiễm sắc thể là vật chất di truyền ở cấp độ tế bào.", "Thành phần hoá học chủ yếu của nhiễm sắc thể là DNA và protein.", "Đơn vị cấu trúc cơ bản của nhiễm sắc thể là nucleosome.", "Cấu trúc cuộn xoắn nhiều bậc tạo điều kiện cho sự nhân đôi nhiễm sắc thể."], "ans": "D"}, {"id": "5", "q": "Bộ NST đặc trưng cho loài sinh sản hữu tính được duy trì ổn định qua các thế hệ bằng sự kết hợp giữa các cơ chế:", "opts": ["nguyên phân, giảm phân và thụ tinh.", "giảm phân và thụ tinh.", "nguyên phân và giảm phân.", "nguyên phân và thụ tinh."], "ans": "A"}, {"id": "6", "q": "Phát biểu nào sau đây là không đúng khi nói về cấu trúc siêu hiển vi của NST ở kì trung gian?", "opts": ["Mỗi NST là một chuỗi nucleosome. Mỗi nucleosome gồm 8 phân tử protein histone thuộc 4 loại khác nhau, bên ngoài quấn quanh bởi một đoạn DNA gồm 146 cặp nucleotide.", "Vùng nguyên nhiễm sắc là vùng có các nucleosome nằm cách xa nhau, thường chứa các gene đang hoạt động.", "Vùng dị nhiễm sắc là vùng có các nucleosome nằm sát nhau, vùng này hoặc không chứa gene hoặc chứa các gene bị bất hoạt.", "Vùng nguyên nhiễm sắc là vùng có các nucleosome nằm sát nhau, thường chứa các gene bị bất hoạt."], "ans": "D"}, {"id": "7", "q": "Mendel phát hiện ra quy luật di truyền khi nghiên cứu đối tượng nào sau đây?", "opts": ["Ruồi giấm.", "Lúa nước.", "Cừu Dolly.", "Đậu Hà Lan."], "ans": "D"}, {"id": "8", "q": "Nhân tố di truyền được gọi theo Mendel, ngày nay theo di truyền học hiện đại gọi là", "opts": ["kiểu gene.", "kiểu hình.", "nucleotide.", "gene."], "ans": "D"}, {"id": "9", "q": "Đối với các loài sinh sản hữu tính, bố hoặc mẹ di truyền nguyên vẹn cho con", "opts": ["kiểu gen.", "tính trạng.", "allele.", "kiểu hình."], "ans": "C"}, {"id": "10", "q": "Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây có thể làm cho 2 allele của một gene cùng nằm trên một nhiễm sắc thể đơn?", "opts": ["Lặp đoạn.", "Đảo đoạn.", "Mất đoạn.", "Chuyển đoạn trong một NST."], "ans": "A"}, {"id": "11", "q": "Một loài thực vật có 4 cặp nhiễm sắc thể được kí hiệu là Aa, Bb, Dd, Ee. Trong các dạng đột biến lệch bội sau đây, dạng nào là thể một?", "opts": ["AaBbDEe.", "AaBbbDdEe.", "AaBbDdEe.", "AaaBDdE."], "ans": "A"}, {"id": "12", "q": "Một loài thực vật có 4 cặp nhiễm sắc thể được kí hiệu là Aa, Bb, Dd, Ee. Trong các dạng đột biến lệch bội sau đây, dạng nào là thể ba?", "opts": ["AaBbDEe.", "AaBbbDdEe.", "AaBbDdEe.", "AaaBDdE."], "ans": "B"}, {"id": "13", "q": "Thể đột biến nào sau đây có bộ nhiễm sắc thể (2n - 1)?", "opts": ["thể một.", "thể ba.", "thể tam bội.", "thể tứ bội."], "ans": "B"}, {"id": "14", "q": "Hợp tử được hình thành trong trường hợp nào sau đây có thể phát triển thành thể tam bội?", "opts": ["Giao tử (n) kết hợp với giao tử (n + 1).", "Giao tử (2n) kết hợp với giao tử (n).", "Giao tử (2n) kết hợp với giao tử (2n).", "Giao tử (n) kết hợp với giao tử (n - 1)."], "ans": "D"}, {"id": "15", "q": "Ở người, hội chứng nào sau đây chỉ biểu hiện ở nam mà không biểu hiện ở nữ?", "opts": ["Hội chứng Down.", "Hội chứng Klinefelter.", "Hội chứng Turner.", "Hội chứng 3X."], "ans": "B"}, {"id": "16", "q": "Ở người, hội chứng nào sau đây biểu hiện ở cả 2 giới nam và nữ?", "opts": ["Hội chứng Down.", "Hội chứng Klinefelter.", "Hội chứng Turner.", "Hội chứng 3X."], "ans": "A"}, {"id": "17", "q": "Ba loài thực vật có họ hàng gần gũi kí hiệu là loài A, loài B và loài C. Bộ NST của loài A là 2n = 24, của loài B là 2n = 26, của loài C là 2n = 24. Các cây lai giữa loài A và loài B được đa bội hoá tạo ra loài D. Các cây lai giữa loài C và loài D được đa bội hoá tạo ra loài E. Theo lí thuyết, bộ NST của loài E có bao nhiêu NST?", "opts": ["74.", "86.", "50.", "62."], "ans": "A"}, {"id": "18", "q": "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ABCDE.FH. Đột biến cấu trúc NST này thuộc dạng", "opts": ["Đảo đoạn.", "Lặp đoạn.", "Mất đoạn.", "Chuyển đoạn."], "ans": "C"}, {"id": "19", "q": "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ADCBE.FGH. Đột biến cấu trúc NST này thuộc dạng", "opts": ["Đảo đoạn.", "Lặp đoạn.", "Mất đoạn.", "Chuyển đoạn."], "ans": "A"}, {"id": "20", "q": "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ABE.FCDGH. Đột biến cấu trúc NST này thuộc dạng", "opts": ["Đảo đoạn.", "Lặp đoạn.", "Mất đoạn.", "Chuyển đoạn."], "ans": "D"}, {"id": "21", "q": "Giả sử một NST ban đầu có cấu trúc với trình tự các gene là ABCDE.FGH; Do đột biến cấu trúc làm cho NST có trình tự các gene là ABCBCDE.FGH. Đột biến cấu trúc NST này thuộc dạng", "opts": ["Đảo đoạn.", "Lặp đoạn.", "Mất đoạn.", "Chuyển đoạn."], "ans": "B"}, {"id": "22", "q": "Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây được sử dụng để loại bỏ các gene quy định các tính trạng bất lợi ở một số giống cây trồng?", "opts": ["Lặp đoạn.", "Đảo đoạn.", "Mất đoạn.", "Chuyển đoạn trong một nhiễm sắc thể."], "ans": "C"}, {"id": "23", "q": "Một gene vốn đang hoạt động nay chuyển đến vị trí mới có thể không hoạt động hoặc tăng giảm mức độ hoạt động là hệ quả của đột biến nào sau đây?", "opts": ["Lệch bội.", "Tự đa bội.", "Dị đa bội.", "Đảo đoạn NST."], "ans": "D"}, {"id": "24", "q": "Trong công tác giống, hướng tạo ra những giống cây trồng tự đa bội lẻ thường được áp dụng đối với những loại cây nào sau đây?", "opts": ["Lúa, đậu phộng.", "Điều, đậu tương.", "Cà phê, ngô.", "Nho, dưa hấu."], "ans": "D"}, {"id": "25", "q": "Các phát biểu nào sau đây đúng với đột biến đảo đoạn nhiễm sắc thể? (1) Có thể làm giảm khả năng sinh sản. (2) Làm thay đổi trình tự phân bố gene trên nhiễm sắc thể. (3) Làm thay đổi thành phần gene trong nhóm gene liên kết. (4) Làm giảm hoặc tăng số lượng gene trên nhiễm sắc thể.", "opts": ["(1), (2).", "(2), (4).", "(1), (4).", "(2), (3)."], "ans": "A"}, {"id": "26", "q": "Ở người, hội chứng nào sau đây là thể một?", "opts": ["Hội chứng Turner.", "Hội chứng 3X.", "Hội chứng Down.", "Hội chứng Klinefelter."], "ans": "A"}, {"id": "27", "q": "Các nhà khoa học Việt Nam đã tạo ra giống dâu tằm tam bội (3n) có nhiều đặc tính quý như: bản lá dày, năng suất cao ... bằng cách:", "opts": ["Cho lai cây 2n với cây 1n.", "Đa bội hoá cây 2n thành cây 4n rồi lấy giao tử 3n từ cây này và nhân lên thành cây 3n.", "Xử lí colchicine ở cây dâu tằm 2n để tạo giao tử 2n rồi cho lai với cây 2n bình thường.", "Xử lí colchicine dâu tằm 2n thành 4n, sau đó cho lai giữa dâu tằm 4n với dâu tằm 2n."], "ans": "D"}, {"id": "28", "q": "Một loài sinh vật có 2n = 16 NST. Số NST của thể không, thể ba, thể tứ bội lần lượt là", "opts": ["14, 15, 18.", "14, 17, 32.", "14, 15, 32.", "14, 17, 64."], "ans": "B"}, {"id": "29", "q": "Một loài sinh vật có 2n = 24 NST. Số NST của thể một, thể bốn, thể tam bội lần lượt là", "opts": ["23, 26, 36.", "23, 26, 72.", "12, 48, 36.", "25, 26, 36."], "ans": "A"}, {"id": "30", "q": "Ở người, bệnh hoặc hội chứng nào sau đây chỉ gặp ở nữ mà không gặp ở nam?", "opts": ["Hội chứng Down.", "Bệnh còi xương do giảm phosphate máu.", "Hội chứng Turner.", "Hội chứng Klinefelter."], "ans": "A"}, {"id": "31", "q": "Bệnh hoặc hội chứng nào sau đây ở người là do một đột biến cấu trúc nhiễm sắc thể?", "opts": ["Hội chứng Down do thừa NST 21.", "Hội chứng 3X.", "Hội chứng Klinefelter.", "Bệnh ung thư bạch cầu."], "ans": "D"}, {"id": "32", "q": "Sự trao đổi chéo không cân giữa hai Chromatit khác nguồn trong cặp nhiễm sắc thể kép tương đồng xảy ra ở kì đầu của giảm phân I có thể làm phát sinh các loại đột biến nào sau đây?", "opts": ["Lặp đoạn và chuyển đoạn nhiễm sắc thể.", "Mất đoạn và đảo đoạn nhiễm sắc thể.", "Lặp đoạn và mất đoạn nhiễm sắc thể.", "Đảo đoạn và lặp đoạn nhiễm sắc thể."], "ans": "C"}, {"id": "33", "q": "Cho lai giữa cây cải củ có kiểu gene Aabb với cây cải bắp có kiểu gene DDee thu được F1. Đa bội hóa F1 thu được thể song nhị bội. Biết rằng không có đột biến gene và đột biến cấu trúc nhiễm sắc thể, thể song nhị bội có kiểu gene là", "opts": ["AaBBDDee.", "AAbbDDee.", "AAbbDDee.", "AabbDDee."], "ans": "D"}, {"id": "34", "q": "Tiến hành lai xa giữa 2 loài thực vật có kiểu gene Aabb và DdEe tạo ra F1. Theo lí thuyết, tiếp tục đa bội hóa các hợp tử F1 thì tạo ra thể song nhị bội có kiểu gene là", "opts": ["AAbbDDEE.", "AAbbDDee.", "aabbDDee.", "aabbDDEE."], "ans": "A"}, {"id": "35", "q": "Cơ thể có kiểu gene AAbb giảm phân bình thường tạo ra bao nhiêu loại giao tử?", "opts": ["4.", "2.", "3.", "1."], "ans": "B"}, {"id": "36", "q": "Ở cà chua, allele D quy định quả đỏ trội hoàn toàn so với allele d quy định quả vàng. Cho biết quá trình giảm phân không xảy ra đột biến. Theo lý thuyết, những phép lai nào sau đây cho đời con có cả cây quả đỏ và cây quả vàng?", "opts": ["DD x Dd và Dd x Dd", "DD x Dd và Dd x dd", "Dd x Dd và Dd x dd", "DD x dd và DD x Dd"], "ans": "C"}, {"id": "37", "q": "Ở cà chua, allele D quy định quả đỏ trội hoàn toàn so với allele d quy định quả vàng. Cho biết quá trình giảm phân không xảy ra đột biến. Theo lý thuyết, những phép lai nào sau đây cho đời con có 100% cây quả đỏ ?", "opts": ["DD x Dd và Dd x Dd", "DD x Dd và Dd x dd", "Dd x Dd và Dd x dd", "DD x dd và DD x Dd"], "ans": "D"}, {"id": "38", "q": "Theo lí thuyết, phép lai nào sau đây cho đời con chỉ có 1 kiểu gene dị hợp tử?", "opts": ["Bb x bb.", "BB x bb.", "Bb x Bb.", "BB x BB."], "ans": "B"}, {"id": "39", "q": "Theo lí thuyết, phép lai nào sau đây cho đời con gồm toàn kiểu gene đồng hợp trội?", "opts": ["AA x aa.", "AA x Aa.", "aa x aa.", "AA x AA."], "ans": "D"}, {"id": "40", "q": "Theo lí thuyết, phép lai nào sau đây cho đời con có 3 loại kiểu gene?", "opts": ["AA x aa.", "AA x Aa.", "Aa x Aa.", "Aa x aa."], "ans": "C"}, {"id": "41", "q": "Ở 1 loài thực vật, allele B quy định hoa tím trội hoàn toàn so với allele b quy định hoa trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có 2 loại kiểu hình?", "opts": ["bb x bb.", "BB x bb.", "Bb x Bb.", "BB x Bb."], "ans": "C"}, {"id": "42", "q": "Một cá thể có kiểu gene AaBb, khi giảm phân bình thường sẽ tạo ra giao tử AB chiếm tỉ lệ là:", "opts": ["75%.", "50%.", "25%.", "100%."], "ans": "C"}, {"id": "43", "q": "Một cá thể có kiểu gene Aabb, khi giảm phân bình thường sẽ tạo ra giao tử Ab chiếm tỉ lệ là:", "opts": ["75%.", "50%.", "25%.", "100%."], "ans": "B"}, {"id": "44", "q": "Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về 2 cặp gene đang xét?", "opts": ["AaBb.", "AABb.", "AABB.", "Aabb."], "ans": "C"}, {"id": "45", "q": "Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về 1 cặp gene đang xét?", "opts": ["AaBb.", "AABb.", "AAbb.", "AABB."], "ans": "D"}, {"id": "46", "q": "Cho biết quá trình giảm phân không xảy ra đột biến. Phép lai AaBb x AaBb cho đời con có kiểu gene AaBb chiếm tỉ lệ", "opts": ["18,75%", "6,25%", "12,5%", "25%"], "ans": "D"}, {"id": "47", "q": "Cơ thể có kiểu gene AaBB giảm phân bình thường tạo ra bao nhiêu loại giao tử?", "opts": ["4.", "2.", "3.", "1."], "ans": "B"}, {"id": "48", "q": "Cho biết quá trình giảm phân không xảy ra đột biến. Phép lai AaBb x AaBb cho đời con có kiểu gene AaBB chiếm tỉ lệ", "opts": ["18,75%", "6,25%", "12,5%", "25%"], "ans": "C"}, {"id": "49", "q": "Cho biết quá trình giảm phân không xảy ra đột biến. Phép lai AaBb x aabb cho đời con có kiểu gene Aabb chiếm tỉ lệ", "opts": ["18,75%", "6,25%", "12,5%", "25%"], "ans": "D"}, {"id": "50", "q": "Ở đậu Hà Lan, allele D quy định hạt vàng trội hoàn toàn so với allele d quy định hạt xanh. Cho giao phấn giữa cây hạt vàng thuần chủng với cây hạt xanh được F1. Cho cây F1 tự thụ phấn thì ở F2 có tỉ lệ kiểu gene và tỉ lệ kiểu hình lần lượt là:", "opts": ["3 : 1 và 1 : 2 : 1.", "1 : 2 : 1 và 3 : 1.", "3 : 1 và 1 : 1.", "1 : 2 : 1 và 1 : 1."], "ans": "B"}, {"id": "51", "q": "Ở đậu Hà Lan, allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Cho cây hoa đỏ thuần chủng lai với cây hoa trắng (P), thu được F1. Cho cây F1 tự thụ phấn, thu được F2. Tính theo lý thuyết, trong số các cây hoa đỏ ở F2, cây không thuần chủng chiếm tỉ lệ:", "opts": ["1/4", "3/4", "2/3", "1/3"], "ans": "C"}, {"id": "52", "q": "Ở đậu Hà Lan, allele B quy định thân cao trội hoàn toàn so với allele b quy định thân thấp. Cho cây thân cao giao phấn với cây thân cao (P), thu được F1 gồm 75% cây thân cao và 25% cây thân thấp. Theo lí thuyết, trong tổng số cây thân cao ở F1, cây thân cao thuần chủng chiếm tỉ lệ là:", "opts": ["2/3.", "1/4.", "3/4.", "1/3."], "ans": "B"}, {"id": "53", "q": "Một quần thể thực vật, ở thế hệ xuất phát (P) gồm 300 cá thể có kiểu gene AA và 100 cá thể có kiểu gene aa. Cho tự thụ phấn qua nhiều thế hệ, tỉ lệ kiểu gene ở thế hệ F3 là", "opts": ["50% AA : 50% aa", "75% AA : 25% aa", "25% AA : 75% aa", "25% AA : 50% Aa : 25% aa"], "ans": "B"}, {"id": "54", "q": "Cơ thể có kiểu gene nào sau đây là cơ thể thuần chủng?", "opts": ["aaBb.", "AABb.", "AABB.", "AaBb."], "ans": "B"}, {"id": "55", "q": "Cơ thể có kiểu gene AaBb giảm phân bình thường tạo ra bao nhiêu loại giao tử?", "opts": ["2.", "4.", "3.", "1."], "ans": "B"}, {"id": "56", "q": "Cơ thể có kiểu gene nào sau đây là cơ thể không thuần chủng?", "opts": ["aabb.", "AAbb.", "AABB.", "AaBb."], "ans": "D"}, {"id": "57", "q": "Ở một loài thực vật, allele A quy định hoa đỏ trội không hoàn toàn so với allele a quy định hoa trắng, kiểu gene Aa quy định hoa màu hồng. Cho cây hoa đỏ giao phấn với cây hoa trắng (P), thu được F1 toàn cây hoa màu hồng. Các cây F1 tự thụ phấn, thu được F2 có kiểu hình phân li theo tỉ lệ:", "opts": ["75% cây hoa đỏ : 25% cây hoa trắng.", "25% cây hoa đỏ : 50% cây hoa hồng : 25% cây hoa trắng.", "50% cây hoa đỏ : 50% cây hoa trắng.", "25% cây hoa hồng : 50% cây hoa đỏ : 25% cây hoa trắng."], "ans": "B"}, {"id": "58", "q": "Ở một loài thực vật, kiểu gene A1A1 quy định hoa màu đỏ, kiểu gene A1A2 quy định hoa màu hồng, kiểu gene A2A2 quy định hoa màu trắng. Cho cây hoa đỏ giao phấn với cây hoa trắng (P), thu được F1 toàn cây hoa màu hồng. Cho cây hoa màu hồng F1 giao phấn với cây hoa trắng, thu được F2 có kiểu hình phân li theo tỉ lệ:", "opts": ["50% cây hoa hồng : 50% cây hoa trắng.", "25% cây hoa đỏ : 50% cây hoa hồng : 25% cây hoa trắng.", "50% cây hoa đỏ : 50% cây hoa trắng.", "25% cây hoa hồng : 50% cây hoa đỏ : 25% cây hoa trắng."], "ans": "A"}, {"id": "59", "q": "Ở người, kiểu gene IᴬIᴬ, IᴬIᴼ quy định nhóm máu A; kiểu gene IᴮIᴮ, IᴮIᴼ quy định nhóm máu B; kiểu gene IᴬIᴮ quy định nhóm máu AB; kiểu gene IᴼIᴼ quy định nhóm máu O. Trong một gia đình, người mẹ máu A, bố máu B sinh ra 100% con máu AB. Kiểu gene của mẹ và bố lần lượt là", "opts": ["IᴬIᴼ và IᴮIᴼ.", "IᴬIᴬ và IᴮIᴼ.", "IᴬIᴼ và IᴮIᴮ.", "IᴬIᴬ và IᴮIᴮ."], "ans": "D"}, {"id": "60", "q": "Sự phân li độc lập của các cặp nhiễm sắc thể tương đồng trong giảm phân dẫn đến sự phân li độc lập của các cặp allele về các giao tử là cơ sở tế bào học của quy luật", "opts": ["liên kết gene.", "phân li độc lập.", "hoán vị gene.", "liên kết với giới tính."], "ans": "D"}, {"id": "61", "q": "Cho biết mỗi gene quy định một tính trạng, gene trội là trội hoàn toàn, các gene phân li độc lập. Theo lý thuyết, phép lai: AabbDD x AaBbDd tạo ra ở đời con có", "opts": ["18 loại kiểu gene và 8 loại kiểu hình.", "12 loại kiểu gene và 8 loại kiểu hình.", "18 loại kiểu gene và 4 loại kiểu hình.", "12 loại kiểu gene và 4 loại kiểu hình."], "ans": "C"}, {"id": "62", "q": "Cho biết mỗi gene quy định một tính trạng, gene trội là trội hoàn toàn. Theo lí thuyết, phép lai nào sau đây tạo ra ở đời con có 8 loại kiểu gene và 4 loại kiểu hình?", "opts": ["AaBbDd x AabbDD.", "AaBbDd x aabbdd.", "AaBbDd x aaBbDd.", "AaBbDd x AaBbDd."], "ans": "C"}, {"id": "63", "q": "Cho biết mỗi gene quy định một tính trạng, gene trội là trội hoàn toàn. Theo lí thuyết, phép lai nào sau đây tạo ra ở đời con có 12 loại kiểu gene và 8 loại kiểu hình?", "opts": ["AaBbDd x AaBbDD.", "AaBbDd x AabbDd.", "AaBbDd x aabbDD.", "AaBbDd x AabbDD."], "ans": "D"}, {"id": "64", "q": "Cho biết mỗi gene quy định một tính trạng, allele trội là trội hoàn toàn và không xảy ra đột biến. Theo lý thuyết, phép lai nào sau đây cho đời con có tỉ lệ phân li kiểu gene khác với tỉ lệ phân li kiểu hình?", "opts": ["AaBb x aaBb.", "Aabb x aaBb.", "Aabb x aabb.", "AaBb x aabb."], "ans": "A"}, {"id": "65", "q": "Ở một loài thực vật, người ta tiến hành các phép lai sau: (1) AaBbDd x AaBbdd (2) AaBBDd x AaBBDd (3) AABBDd x AabbDd (4) AaBBDd x AaBbDD. Các phép lai có thể tạo ra cây lai có kiểu gene dị hợp về cả 3 cặp gene là", "opts": ["(2) và (3).", "(1) và (4).", "(2) và (4).", "(1) và (3)."], "ans": "B"}, {"id": "66", "q": "Cho biết mỗi gene quy định một tính trạng, các gene phân li độc lập. Theo lý thuyết, phép lai nào sau đây cho đời con có tỉ lệ phân li kiểu gene là 1 : 2 : 1 : 1 : 2 : 1?", "opts": ["Aabb x Aabb.", "AaBb x AaBb.", "AaBb x aaBb.", "AaBb x aabb."], "ans": "D"}, {"id": "67", "q": "Ở người, kiểu gene IᴬIᴬ, IᴬIᴼ quy định nhóm máu A; kiểu gene IᴮIᴮ, IᴮIᴼ quy định nhóm máu B; kiểu gene IᴬIᴮ quy định nhóm máu AB; kiểu gene IᴼIᴼ quy định nhóm máu O. Trong một gia đình, người mẹ máu A, bố máu B sinh ra người con máu O. Kiểu gene của mẹ và bố lần lượt là", "opts": ["IᴬIᴬ và IᴮIᴼ.", "IᴬIᴼ và IᴮIᴮ.", "IᴬIᴼ và IᴮIᴼ.", "IᴬIᴬ và IᴮIᴮ."], "ans": "C"}, {"id": "68", "q": "Ở người, kiểu gene IᴬIᴬ, IᴬIᴼ quy định nhóm máu A; kiểu gene IᴮIᴮ, IᴮIᴼ quy định nhóm máu B; kiểu gene IᴬIᴮ quy định nhóm máu AB; kiểu gene IᴼIᴼ quy định nhóm máu O. Trường hợp nào sau đây không cần biết nhóm máu của người cha mà vẫn có thể xác định được đứa trẻ nào là con của người mẹ nào?", "opts": ["Hai người mẹ có nhóm máu A và máu B, hai đứa trẻ có nhóm máu B và máu A.", "Hai người mẹ có nhóm máu A và máu O, hai đứa trẻ có nhóm máu O và máu A.", "Hai người mẹ có nhóm máu B và máu O, hai đứa trẻ có nhóm máu B và máu O.", "Hai người mẹ có nhóm máu AB và máu O, hai đứa trẻ có nhóm máu AB và máu O."], "ans": "D"}, {"id": "69a", "q": "Ở ngô, màu sắc hạt do hai cặp gene không allele thuộc hai cặp nhiễm sắc thể khác nhau quy định. Những cây có đủ hai gene trội (A-B-) có hạt màu tím, những cây không đủ hai gene trội (A-bb; aaB-; aabb) có hạt màu trắng. Trong phép lai giữa cây hạt tím thuần chủng với cây hạt trắng đồng hợp tử lặn 2 cặp gene (P), thu được F1 toàn cây hạt tím. a) Các cây ngô hạt tím ở F1 có kiểu gene là", "opts": ["AABB.", "AaBb.", "AABb.", "AABb."], "ans": "C"}, {"id": "69b", "q": "Ở ngô (tiếp theo câu 69a): b) Cho cây ngô hạt tím ở F1 giao phấn với cây hạt trắng đồng hợp tử lặn 2 cặp gene. Theo lí thuyết, ở Fa thu được tỉ lệ kiểu hình là", "opts": ["3 cây hạt tím : 1 cây hạt trắng.", "1 cây hạt tím : 3 cây hạt trắng.", "1 cây hạt tím : 1 cây hạt trắng.", "9 cây hạt tím : 7 cây hạt trắng."], "ans": "B"}, {"id": "69c", "q": "Ở ngô (tiếp theo câu 69a): c) Cho các cây F1 giao phấn ngẫu nhiên với nhau, thu được F2 có kiểu hình phân li theo tỉ lệ 9 cây hạt tím : 7 cây hạt trắng. Dự đoán nào sau đây về F2 là đúng?", "opts": ["Các cây hạt trắng thuần chủng có 3 loại kiểu gene khác nhau.", "F2 có 16 loại kiểu gene khác nhau.", "Trong tổng số các cây hạt tím ở F2, cây dị hợp tử hai cặp gene chiếm tỉ lệ 25%.", "Các cây hạt trắng có 7 loại kiểu gene."], "ans": "A"}, {"id": "70", "q": "Ở loài ốc Physa heterostroha, màu sắc vỏ ốc do hai cặp gene không allele thuộc hai cặp nhiễm sắc thể khác nhau quy định. Những con ốc có đủ hai gene trội (A-B-) có vỏ màu nâu, những con ốc không đủ hai gene trội (A-bb; aaB-; aabb) có vỏ màu trắng. Trong phép lai giữa con ốc vỏ màu nâu thuần chủng với con ốc vỏ màu trắng đồng hợp tử lặn 2 cặp gene (P), thu được F1 toàn con ốc vỏ nâu. Cho các con ốc vỏ nâu F1 lai với nhau, F2 thu được 2 loại kiểu hình với tỉ lệ là", "opts": ["3 con ốc vỏ nâu : 1 con ốc vỏ trắng.", "7 con ốc vỏ nâu : 9 con ốc vỏ trắng.", "3 con ốc vỏ trắng : 1 con ốc vỏ nâu.", "9 con ốc vỏ nâu : 7 con ốc vỏ trắng."], "ans": "D"}, {"id": "71", "q": "Khi nói về các bệnh, hội chứng bệnh di truyền ở người, phát biểu nào sau đây đúng?", "opts": ["Hội chứng Turner do đột biến lệch bội ở NST số 21.", "Hội chứng Down do đột biến lệch bội ở NST giới tính.", "Bệnh mù màu do gene lặn nằm ở vùng không tương đồng trên NST giới tính X quy định.", "Bệnh hồng cầu hình liềm do đột biến gene làm cho chuỗi β-hemoglobin mất một amino acid."], "ans": "C"}, {"id": "72", "q": "Bệnh còi xương do giảm phosphate máu ở người là do", "opts": ["allele trội nằm trên NST giới tính X quy định.", "allele trội nằm trên NST giới tính Y quy định.", "allele lặn nằm trên NST giới tính X quy định.", "allele lặn nằm trên NST giới tính Y quy định."], "ans": "A"}, {"id": "73", "q": "Tính trạng có túm lông trên vành tai ở người là do", "opts": ["gene nằm trên đoạn không tương đồng của NST giới tính X quy định.", "gene nằm trên đoạn không tương đồng của NST giới tính Y quy định.", "gene nằm trên đoạn tương đồng của NST giới tính X và Y quy định.", "gene nằm trên NST thường quy định."], "ans": "B"}, {"id": "74", "q": "Khi nói về nhiễm sắc thể giới tính ở người, phát biểu nào sau đây là đúng?", "opts": ["Trên vùng không tương đồng của nhiễm sắc thể giới tính X và Y đều không mang gene.", "Trên vùng tương đồng của nhiễm sắc thể giới tính X và Y, gene tồn tại thành từng cặp allele.", "Tính trạng do gene nằm ở vùng không tương đồng trên nhiễm sắc thể giới tính X quy định chỉ biểu hiện ở giới nữ.", "Nhiễm sắc thể giới tính chỉ chứa các gene quy định tính trạng giới tính."], "ans": "B"}, {"id": "75", "q": "Động vật nào sau đây, giới đực mang cặp NST giới tính XO và giới cái mang cặp NST giới tính XX?", "opts": ["Thỏ.", "Châu chấu.", "Ruồi giấm.", "Gà."], "ans": "B"}, {"id": "76", "q": "Động vật nào sau đây, giới cái mang cặp NST giới tính XX và giới đực mang cặp NST giới tính XY?", "opts": ["Ruồi giấm.", "Cá.", "Châu chấu.", "Gà."], "ans": "B"}, {"id": "77", "q": "Ở chim và một số loài cá, cặp nhiễm sắc thể giới tính của con cái là ...(1)... và con đực là ...(2)... Các kí hiệu thích hợp điền vào chỗ trống (1), (2) lần lượt là", "opts": ["XX, XY.", "XX, XO.", "ZW, ZZ.", "ZZ, ZW."], "ans": "C"}, {"id": "78", "q": "Xét 1 gene trên vùng không tương đồng của NST giới tính Y có 2 allele B và b. Cách viết kiểu gene nào sau đây đúng?", "opts": ["XYᴮ.", "XᴮY.", "XᴮYᵇ.", "XᵇYᴮ."], "ans": "A"}, {"id": "79", "q": "Xét 1 gene trên vùng không tương đồng của NST giới tính X có 2 allele B và b. Cách viết kiểu gene nào sau đây đúng?", "opts": ["XYᴮ.", "XᴮY.", "XᴮYᵇ.", "XᵇYᴮ."], "ans": "B"}, {"id": "80", "q": "Xét 1 gene trên vùng tương đồng của NST giới tính X và Y có 2 alen B và b. Cách viết kiểu gene nào sau đây đúng?", "opts": ["XYᴮ.", "XᴮY.", "XᴮYᵇ.", "XᴮY."], "ans": "C"}, {"id": "81", "q": "Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có tỉ lệ kiểu hình: 2 ruồi cái mắt đỏ : 1 ruồi đực mắt đỏ : 1 ruồi đực mắt trắng?", "opts": ["XᴬXᵃ x XᵃY.", "XᴬXᴬ x XᵃY.", "XᵃXᵃ x XᴬY.", "XᴬXᵃ x XᴬY."], "ans": "D"}, {"id": "82", "q": "Ở người, gene H quy định máu đông bình thường trội hoàn toàn so với allele h gây bệnh máu khó đông, gene này nằm trên vùng không tương đồng của NST giới tính X. Một gia đình có 1 đứa con bệnh máu khó đông và 1 đứa con trai máu đông bình thường. Kiểu gene của người mẹ là:", "opts": ["XᴴXʰ", "XᴴXᴴ", "XᴴXᴴ hoặc XᴴXʰ", "XʰXʰ"], "ans": "A"}, {"id": "83", "q": "Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có tỉ lệ kiểu hình: 1 ruồi cái mắt đỏ : 1 ruồi cái mắt trắng : 1 ruồi đực mắt đỏ : 1 ruồi đực mắt trắng?", "opts": ["XᴬXᵃ x XᵃY.", "XᴬXᵃ x XᴬY.", "XᵃXᵃ x XᴬY.", "XᴬXᴬ x XᴬY."], "ans": "B"}, {"id": "84", "q": "Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng. Theo lí thuyết, phép lai nào sau đây cho đời con có tỉ lệ kiểu hình: 1 ruồi cái mắt đỏ : 1 ruồi đực mắt trắng?", "opts": ["XᴬXᵃ x XᵃY.", "XᴬXᵃ x XᴬY.", "XᵃXᵃ x XᴬY.", "XᴬXᴬ x XᴬY."], "ans": "C"}, {"id": "85", "q": "Một cá thể có kiểu gen Bd/bD hoán vị gen với tần số (f=40%), khi giảm phân bình thường sẽ tạo ra giao tử BD chiếm tỉ lệ là:", "opts": ["40%", "10%", "30%", "20%"], "ans": "C"}, {"id": "86", "q": "Một cá thể có kiểu gen Bd/bD hoán vị gen với tần số (f=20%), khi giảm phân bình thường sẽ tạo ra giao tử Bd chiếm tỉ lệ là:", "opts": ["40%", "10%", "20%", "30%"], "ans": "A"}, {"id": "87", "q": "Biết mỗi gen quy định 1 tính trạng, các alen trội là trội hoàn toàn và có hiện tượng liên kết gen hoàn toàn. Trong một phép lai giữa hai cây có kiểu hình giống nhau, thu được đời con có kiểu hình phân li theo tỉ lệ 3 : 1. Phép lai nào sau đây phù hợp với kết quả trên?", "opts": ["AB/ab x AB/ab", "Ab/ab x aB/ab", "AB/ab x Ab/ab", "Ab/aB x Ab/aB"], "ans": "A"}, {"id": "88", "q": "Biết mỗi gen quy định 1 tính trạng, các alen trội là trội hoàn toàn và có hiện tượng liên kết gen hoàn toàn. Trong một phép lai giữa hai cây có kiểu hình khác nhau, thu được đời con có kiểu hình phân li theo tỉ lệ 1 : 2 : 1. Phép lai nào sau đây phù hợp với kết quả trên?", "opts": ["Ab/ab x aB/ab", "Ab/ab x Ab/ab", "AB/ab x Ab/ab", "Ab/aB x Ab/aB"], "ans": "A"}, {"id": "89", "q": "Nếu tần số hoán vị giữa 2 gene là 10% thì khoảng cách tương đối giữa 2 gene này trên NST là", "opts": ["40cM.", "20cM.", "10cM.", "5cM."], "ans": "C"}, {"id": "90", "q": "Quá trình giảm phân ở cơ thể có kiểu gene AB/ab đã xảy ra hoán vị gene. Theo lí thuyết, 2 loại giao tử mang gene hoán vị là", "opts": ["AB và ab.", "Ab và aB.", "AB và Ab.", "Ab và ab."], "ans": "B"}, {"id": "91", "q": "Một loài thực vật, xét 2 cặp gene A, a và B, b trên cùng 1 cặp NST. Theo lí thuyết, cách viết kiểu gene nào sau đây là đúng?", "opts": ["AA/BB", "AA/Bb", "Aa/Bb", "Ab/aB"], "ans": "D"}, {"id": "92", "q": "Nhà khoa học nào sau đây phát hiện ra hiện tượng liên kết gene và hoán vị gene ở ruồi giấm?", "opts": ["Mendel.", "Jacob.", "Morgan.", "Monod."], "ans": "C"}, {"id": "93", "q": "Quá trình giảm phân ở cơ thể có kiểu gene Ab/aB đã xảy ra hoán vị gene. Theo lí thuyết, trong tổng số giao tử được tạo ra, tần số hoán vị gene được tính bằng tổng tỉ lệ % của 2 loại giao tử nào sau đây?", "opts": ["AB và Ab.", "Ab và aB.", "AB và ab.", "Ab và ab."], "ans": "C"}, {"id": "94", "q": "Theo lí thuyết, khi nói về sự di truyền các gene ở thú, phát biểu nào sau đây sai?", "opts": ["Các gene trên NST thường biểu hiện kiểu hình ở 2 giới đực và cái.", "Các gene ở vùng không tương đồng trên NST giới tính X chỉ biểu hiện kiểu hình ở giới cái.", "Các gene trên cùng 1 NST thường di truyền cùng nhau thành nhóm gene liên kết.", "Các gene ở vùng không tương đồng trên NST giới tính Y chỉ biểu hiện kiểu hình ở giới đực."], "ans": "B"}, {"id": "95", "q": "Theo lí thuyết, phép lai P: AB/AB x Ab/ab tạo ra F1 có bao nhiêu loại kiểu gene?", "opts": ["2.", "4.", "3.", "1."], "ans": "A"}, {"id": "96", "q": "Theo lí thuyết, quá trình giảm phân ở cơ thể có kiểu gene Ab/aB tạo ra bao nhiêu loại giao tử liên kết?", "opts": ["3.", "2.", "4.", "1."], "ans": "B"}, {"id": "97", "q": "Ở ruồi giấm, allele A quy định thân xám là trội hoàn toàn so với allele a quy định thân đen; allele B quy định cánh dài là trội hoàn toàn so với allele b quy định cánh cụt. Kiểu gene nào sau đây quy định kiểu hình thân xám, cánh cụt?", "opts": ["AB/AB", "ab/ab", "ab/ab", "Ab/Ab"], "ans": "D"}, {"id": "98", "q": "Ở ruồi giấm, allele A quy định thân xám là trội hoàn toàn so với allele a quy định thân đen; allele B quy định cánh dài là trội hoàn toàn so với allele b quy định cánh cụt; 2 cặp gene này cùng nằm trên 1 cặp NST thường. Cho ruồi giấm thân xám, cánh dài thuần chủng lai với ruồi giấm thân đen, cánh cụt (P), thu được F1 toàn ruồi thân xám, cánh dài. Lai phân tích ruồi đực F1 thân xám, cánh dài với ruồi cái thân đen, cánh cụt, ở Fa thu được tỉ lệ kiểu hình là", "opts": ["50% thân xám, cánh cụt : 50% thân đen, cánh dài.", "75% thân xám, cánh dài : 25% thân đen, cánh cụt.", "25% thân xám, cánh dài : 25% thân đen, cánh cụt : 25% thân xám, cánh cụt : 25% thân đen, cánh dài.", "50% thân xám, cánh dài : 50% thân đen, cánh cụt."], "ans": "D"}, {"id": "99", "q": "Quá trình giảm phân ở cơ thể có kiểu gene AB/ab không xảy ra hoán vị gene. Theo lí thuyết, cơ thể này tạo ra các loại giao tử là", "opts": ["AB và ab.", "Ab và aB.", "AB và aB.", "Ab và ab."], "ans": "A"}], tf: [] },
+  su: { name: "Lịch sử 12", examMinutes: 40, mc: [{"id": "1", "q": "Tầm nhìn ASEAN sau năm 2025 bổ sung những nội dung hợp tác mới nào?", "opts": ["Hợp tác phát triển cơ sở hạ tầng, thương mại điện tử, chuyển đổi số.", "Hợp tác về chuyển đổi số, phát triển nền kinh tế số, kinh tế xanh...", "Đẩy mạnh hợp tác bảo vệ quyền của nhóm đối tượng yếu thế.", "Bảo vệ phụ nữ, trẻ em, người già, người khuyết tật, người lao động di cư."], "ans": "B"}, {"id": "2", "q": "Cộng đồng ASEAN cần làm gì để giải quyết vấn đề Biển Đông hiện nay?", "opts": ["Sự đồng thuận giữa các quốc gia và vai trò trung tâm của ASEAN.", "Lợi dụng mâu thuẫn giữa các nước lớn về vấn đề Biển Đông.", "Thực hiện chiến lược phát triển kinh tế biển.", "Phát huy tinh thần đoàn kết của nhân dân trong khu vực."], "ans": "A"}, {"id": "3", "q": "Đâu không phải là nguyên tắc trong quan hệ các nước ASEAN được nêu ra ở Hiệp ước Ba-li (2/1976)?", "opts": ["Bình đẳng chủ quyền giữa các quốc gia, các dân tộc.", "Tôn trọng chủ quyền và toàn vẹn lãnh thổ các nước.", "Không can thiệp vào công việc nội bộ của nhau.", "Giải quyết các tranh chấp bằng biện pháp hòa bình."], "ans": "A"}, {"id": "4", "q": "Điểm giống nhau giữa Cộng đồng Chính trị - An ninh ASEAN và Cộng đồng Kinh tế ASEAN là", "opts": ["nhằm mục đích bảo vệ hòa bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.", "có một số nội dung chính là bảo đảm bền vững về môi trường và phát triển con người.", "nhằm nâng hợp tác chính trị - an ninh lên một nấc thang mới cao hơn và chặt chẽ hơn.", "tạo ra thị trường và cơ chế sản xuất chung trong đó có sự lưu chuyển tự do của hàng hóa."], "ans": "A"}, {"id": "5", "q": "Nội dung nào sau đây là điểm khác nhau giữa Cộng đồng Văn hóa - Xã hội ASEAN so với Cộng đồng Kinh tế ASEAN?", "opts": ["nhằm mục đích bảo vệ hòa bình, ổn định lâu dài và cùng thịnh vượng trong khu vực.", "có một số nội dung chính là bảo đảm bền vững về môi trường và phát triển con người.", "nhằm nâng hợp tác chính trị - an ninh lên một nấc thang mới cao hơn và chặt chẽ hơn.", "tạo ra thị trường và cơ chế sản xuất chung trong đó có sự lưu chuyển tự do của hàng hóa."], "ans": "B"}, {"id": "6", "q": "Những địa phương giành được chính quyền sớm nhất trong cả nước trong Tổng khởi nghĩa tháng Tám năm 1945 là:", "opts": ["Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.", "Thái Nguyên, Bắc Giang, Hải Dương, Hà Nội.", "Hà Nội, Huế, Sài Gòn, Quảng Nam, Đà Nẵng.", "Cao Bằng, Hà Giang, Bắc Giang, Hải Dương."], "ans": "A"}, {"id": "7", "q": "Một trong những địa phương giành chính quyền sau cùng trong Tổng khởi nghĩa tháng Tám năm 1945 là:", "opts": ["Bến Tre.", "Bình Định.", "Hà Tiên.", "Cần Thơ."], "ans": "C"}, {"id": "8", "q": "Ngày 13/8/1945, Trung ương Đảng và Tổng bộ Việt Minh đã thông qua quyết định nào dưới đây?", "opts": ["Quyết định khởi nghĩa ở Hà Nội.", "Đã phát động cao trào kháng Nhật.", "Thống nhất lực lượng vũ trang Việt Nam.", "Phát lệnh Tổng khởi nghĩa trên cả nước."], "ans": "D"}, {"id": "9", "q": "Hội nghị toàn quốc của Đảng Cộng sản Đông Dương họp ở Tân Trào (14 - 15/8/1945) đã thông qua kế hoạch nào sau đây?", "opts": ["Thống nhất các lực lượng vũ trang.", "Quyết định khởi nghĩa ở Hà Nội.", "Lãnh đạo toàn dân Tổng khởi nghĩa.", "Giải phóng dân tộc trong năm 1945."], "ans": "C"}, {"id": "10", "q": "Sự kiện nào sau đây đánh dấu nước Việt Nam Dân chủ Cộng hòa được thành lập?", "opts": ["Hồ Chí Minh đọc Tuyên ngôn Độc lập (2/9/1945).", "Đại hội quốc dân họp ở Tân Trào (8/1945).", "Hội nghị đại biểu toàn quốc của Đảng (8/1945).", "Tiến hành Tổng tuyển cử bầu Quốc hội (1/1946)."], "ans": "A"}, {"id": "11", "q": "Nội dung nào dưới đây là điều kiện khách quan thuận lợi cho Cách mạng tháng Tám nổ ra?", "opts": ["Chiến tranh thế giới thứ hai bùng nổ.", "Phát xít Đức đầu hàng Đồng minh.", "Mỹ ném bom nguyên tử xuống Nhật Bản.", "Nhật đầu hàng Đồng minh vô điều kiện."], "ans": "D"}, {"id": "12", "q": "Sự kiện nào dưới đây đánh dấu chế độ phong kiến ở Việt Nam đã sụp đổ hoàn toàn?", "opts": ["Giành được chính quyền ở Hà Nội.", "Khởi nghĩa thắng lợi trong cả nước.", "Vua Bảo Đại tuyên bố thoái vị.", "Hồ Chí Minh đọc Tuyên ngôn Độc lập."], "ans": "C"}, {"id": "13", "q": "Chiều ngày 16 - 8 - 1945, theo lệnh của Ủy ban khởi nghĩa, một đơn vị Giải phóng quân do Võ Nguyên Giáp chỉ huy, xuất phát từ Tân Trào tiến về giải phóng", "opts": ["thị xã Cao Bằng.", "thị xã Thái Nguyên.", "thị xã Tuyên Quang.", "thị xã Lào Cai."], "ans": "B"}, {"id": "14", "q": "Bản Tuyên ngôn Độc lập được Chủ tịch Hồ Chí Minh đọc tại", "opts": ["Nhà hát lớn Hà Nội.", "khu giải phóng Việt Bắc.", "Dinh Độc Lập.", "Quảng trường Ba Đình."], "ans": "D"}, {"id": "15", "q": "Các đại biểu đều nhất trí tán thành chủ trương Tổng khởi nghĩa của Đảng, cử ra Ủy ban dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch, đó là quyết định của:", "opts": ["Hội nghị toàn quốc của Đảng họp ở Tân Trào (15 - 8 - 1945).", "Đại hội quốc dân ở Tân Trào (16 - 8 - 1945).", "Hội nghị đại biểu toàn quốc lần thứ I ở Ma Cao (Trung Quốc) năm 1935.", "Hội nghị Quân sự cách mạng Bắc Kì (4 - 1945)."], "ans": "B"}, {"id": "16", "q": "Nội dung nào sau đây không phải là ý nghĩa của Cách mạng tháng Tám năm 1945?", "opts": ["Phá tan xiềng xích nô lệ của Pháp - Nhật và phong kiến, đem lại độc lập tự do cho dân tộc.", "Mở ra một kỷ nguyên mới trong lịch sử dân tộc: độc lập dân tộc gắn liền với chủ nghĩa xã hội.", "Buộc Pháp công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của Việt Nam.", "Thắng lợi đầu tiên trong thời đại mới của một dân tộc nhược tiểu đã tự giải phóng khỏi ách đế quốc thực dân."], "ans": "C"}, {"id": "17", "q": "Ý nào không đúng về Cách mạng tháng Tám năm 1945 ở Việt Nam?", "opts": ["Nhiệm vụ: lật đổ sự thống trị của thực dân Pháp, phát xít Nhật và tay sai.", "Lực lượng: công nhân, nông dân, tiểu tư sản, tư sản dân tộc, bộ phận trung và tiểu địa chủ...", "Lãnh đạo: giai cấp công nhân với đội tiên phong là Đảng Cộng sản Đông Dương.", "Hình thức và phương pháp: có sự kết hợp giữa đấu tranh chính trị và đấu tranh vũ trang."], "ans": "A"}, {"id": "18", "q": "Đâu không phải là ý nghĩa đối với thế giới của Cách mạng tháng Tám năm 1945 ở Việt Nam?", "opts": ["Góp phần vào chiến thắng chủ nghĩa phát xít trong Chiến tranh thế giới thứ hai.", "Chọc thủng khâu yếu nhất trong hệ thống thuộc địa, góp phần làm suy yếu chủ nghĩa đế quốc.", "Góp phần cổ vũ các dân tộc thuộc địa và phụ thuộc đứng lên đấu tranh tự giải phóng.", "Có ảnh hưởng đến công cuộc đấu tranh giải phóng dân tộc của In-đô-nê-xia và Lào."], "ans": "D"}, {"id": "19", "q": "Cộng đồng ASEAN chính thức được thành lập vào thời gian nào?", "opts": ["Ngày 8/8/1967.", "Ngày 24/2/1976.", "Ngày 31/12/2015.", "Ngày 22/11/2015."], "ans": "C"}, {"id": "20", "q": "Một trong những nội dung hợp tác của Cộng đồng Chính trị - An ninh ASEAN (APSC) là", "opts": ["xây dựng một thị trường đơn nhất và cơ sở sản xuất chung.", "thúc đẩy hợp tác an ninh và phòng chống khủng bố, tội phạm xuyên quốc gia.", "xóa đói giảm nghèo và thu hẹp khoảng cách phát triển xã hội.", "bảo đảm phát triển bền vững về môi trường và ứng phó biến đổi khí hậu."], "ans": "B"}, {"id": "21", "q": "Ba trụ cột chính của Cộng đồng ASEAN bao gồm:", "opts": ["Cộng đồng Chính trị - An ninh, Cộng đồng Kinh tế và Cộng đồng Văn hóa - Xã hội.", "Cộng đồng Quân sự, Cộng đồng Tài chính và Cộng đồng Giáo dục - Khoa học.", "Cộng đồng Ngoại giao, Cộng đồng Thương mại và Cộng đồng Môi trường.", "Cộng đồng An ninh, Cộng đồng Đầu tư và Cộng đồng Du lịch - Văn hóa."], "ans": "A"}, {"id": "22", "q": "Tổ chức ASEAN được thành lập ngày 8/8/1967 tại Băng Cốc (Thái Lan) với sự tham gia của 5 quốc gia sáng lập là:", "opts": ["In-đô-nê-xia, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po và Thái Lan.", "Việt Nam, Lào, Cam-pu-chia, Thái Lan và Mi-an-ma.", "In-đô-nê-xia, Bru-nây, Phi-líp-pin, Xin-ga-po và Thái Lan.", "Ma-lai-xi-a, Xin-ga-po, Thái Lan, Việt Nam và Phi-líp-pin."], "ans": "A"}, {"id": "23", "q": "Cơ sở pháp lý quan trọng cho sự hoạt động và liên kết của Cộng đồng ASEAN được thông qua năm 2007 là", "opts": ["Tuyên bố Băng Cốc.", "Hiệp ước Ba-li.", "Hiến chương ASEAN.", "Tầm nhìn ASEAN 2020."], "ans": "C"}, {"id": "24", "q": "Trong ba trụ cột của Cộng đồng ASEAN, trụ cột nào hướng tới việc tạo ra một thị trường đơn nhất và cơ sở sản xuất chung?", "opts": ["Cộng đồng Chính trị - An ninh ASEAN (APSC).", "Cộng đồng Kinh tế ASEAN (AEC).", "Cộng đồng Văn hóa - Xã hội ASEAN (ASCC).", "Cộng đồng Quốc phòng - An ninh ASEAN."], "ans": "B"}, {"id": "25", "q": "Cơ quan hoạch định chính sách cao nhất của ASEAN theo quy định của Hiến chương ASEAN là", "opts": ["Hội nghị Bộ trưởng Ngoại giao ASEAN (AMM).", "Ban Thư ký ASEAN.", "Hội nghị Cấp cao ASEAN.", "Diễn đàn Khu vực ASEAN (ARF)."], "ans": "C"}, {"id": "26", "q": "Mục tiêu bao trùm của Cộng đồng Văn hóa - Xã hội ASEAN (ASCC) là xây dựng một cộng đồng", "opts": ["liên minh quân sự phòng thủ chung vững mạnh.", "tự do lưu chuyển vốn và lao động có tay nghề cao.", "hướng tới người dân, lấy người dân làm trung tâm và có trách nhiệm xã hội.", "thống nhất sử dụng một đồng tiền chung trong toàn khu vực."], "ans": "C"}, {"id": "27", "q": "Trong Tổng khởi nghĩa tháng Tám năm 1945, thắng lợi ở những đô thị lớn nào có ý nghĩa quyết định nhất đến thắng lợi trên cả nước?", "opts": ["Bắc Giang, Hải Dương, Hà Tĩnh.", "Hà Nội, Huế, Sài Gòn.", "Thái Nguyên, Tuyên Quang, Cao Bằng.", "Đà Nẵng, Cần Thơ, Hải Phòng."], "ans": "B"}, {"id": "28", "q": "Cơ quan nào được thành lập ngày 13/8/1945 để trực tiếp chỉ đạo cuộc Tổng khởi nghĩa giành chính quyền trong cả nước?", "opts": ["Ủy ban Dân tộc giải phóng Việt Nam.", "Ủy ban Khởi nghĩa toàn quốc.", "Chính phủ lâm thời nước Việt Nam Dân chủ Cộng hòa.", "Mặt trận Việt Nam Độc lập Đồng minh."], "ans": "B"}, {"id": "29", "q": "Cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam giành thắng lợi trọn vẹn trên cả nước trong khoảng thời gian nào?", "opts": ["Từ ngày 14/8 đến ngày 28/8/1945.", "Từ ngày 19/8 đến ngày 2/9/1945.", "Từ ngày 13/8 đến ngày 30/8/1945.", "Từ ngày 15/8 đến ngày 25/8/1945."], "ans": "A"}, {"id": "30", "q": "Khởi nghĩa giành chính quyền ở Hà Nội trong Cách mạng tháng Tám năm 1945 giành thắng lợi vào ngày nào?", "opts": ["Ngày 16/8/1945.", "Ngày 19/8/1945.", "Ngày 23/8/1945.", "Ngày 25/8/1945."], "ans": "B"}, {"id": "31", "q": "Trong Cách mạng tháng Tám năm 1945, nhân dân Huế và Sài Gòn giành được chính quyền lần lượt vào các ngày nào?", "opts": ["Ngày 19/8 và ngày 23/8/1945.", "Ngày 23/8 và ngày 25/8/1945.", "Ngày 25/8 và ngày 28/8/1945.", "Ngày 18/8 và ngày 23/8/1945."], "ans": "B"}, {"id": "32", "q": "Tổ chức mặt trận nào đã tập hợp, đoàn kết rộng rãi các tầng lớp nhân dân Việt Nam trong Cách mạng tháng Tám năm 1945?", "opts": ["Mặt trận Liên Việt.", "Mặt trận Dân chủ Đông Dương.", "Mặt trận Việt Minh.", "Mặt trận Tổ quốc Việt Nam."], "ans": "C"}, {"id": "33", "q": "Tính chất điển hình nhất của Cách mạng tháng Tám năm 1945 ở Việt Nam là", "opts": ["cách mạng tư sản dân quyền kiểu cũ.", "cách mạng xã hội chủ nghĩa.", "cách mạng giải phóng dân tộc.", "cách mạng ruộng đất triệt để."], "ans": "C"}, {"id": "34", "q": "Quân lệnh số 1 chính thức phát lệnh Tổng khởi nghĩa trên cả nước được ban bố vào đêm ngày", "opts": ["13/8/1945.", "14/8/1945.", "15/8/1945.", "16/8/1945."], "ans": "A"}, {"id": "35", "q": "Nguyên nhân chủ quan có ý nghĩa quyết định nhất đưa đến thắng lợi của Cách mạng tháng Tám năm 1945 là", "opts": ["truyền thống yêu nước nồng nàn, tinh thần đoàn kết đấu tranh của dân tộc.", "sự lãnh đạo đúng đắn, sáng tạo của Đảng đứng đầu là Chủ tịch Hồ Chí Minh.", "quá trình chuẩn bị chu đáo về lực lượng chính trị và lực lượng vũ trang suốt 15 năm.", "chiến thắng của phe Đồng minh trong cuộc chiến tranh chống chủ nghĩa phát xít."], "ans": "B"}], tf: [] },
+  gdkt: { name: "GDKT&PL 12", examMinutes: 45, mc: [{"id": "1", "q": "Việc các chủ thể kinh tế thực hiện tốt trách nhiệm xã hội của mình khi kinh doanh sẽ đem lại lợi ích nào dưới đây đối với sự phát triển bền vững?", "opts": ["Bảo vệ bất bình đẳng xã hội.", "Bảo vệ môi trường sống.", "Gây rối loạn thị trường.", "Cạnh tranh không lành mạnh."], "ans": "B"}, {"id": "2", "q": "Khi đại dịch Covid 19 bùng phát, doanh nghiệp HD đã trích quỹ để ủng hộ Quỹ vacxin của chính phủ, việc làm này thể hiện trách nhiệm xã hội của doanh nghiệp ở hình thức nào dưới đây?", "opts": ["Trách nhiệm nhân văn.", "Trách nhiệm đạo đức.", "Trách nhiệm pháp lý.", "Trách nhiệm kinh tế."], "ans": "A"}, {"id": "3", "q": "Đối với mỗi quốc gia, phát triển kinh tế thể hiện ở nội dung nào dưới đây?", "opts": ["Chuyển dịch vùng sản xuất.", "Chuyển dịch cơ cấu ngành.", "Chuyển dịch việc phân phối.", "Chuyển đổi mô hình tiền tệ."], "ans": "B"}, {"id": "4", "q": "Về mặt kinh tế, một trong những vai trò của bảo hiểm là góp phần giúp các cá nhân và tổ chức tham gia bảo hiểm", "opts": ["chiếm đoạt tài sản của nhau.", "ngày càng lệ thuộc vào nhau.", "ổn định được nguồn tài chính.", "thu được nhiều lợi nhuận."], "ans": "C"}, {"id": "5", "q": "Nội dung nào dưới đây không thể hiện mục đích của việc lập kế hoạch kinh doanh?", "opts": ["Xác định phương thức thực hiện.", "Thống nhất cá nhân làm chủ.", "Dự báo khó khăn, vướng mắc.", "Huy động nguồn lực tham gia."], "ans": "B"}, {"id": "6", "q": "Loại hình bảo hiểm nào mà tổ chức bảo hiểm chấp nhận rủi ro của người được bảo hiểm trên cơ sở bên mua bảo hiểm và đóng phí bảo hiểm để tổ chức bảo hiểm bồi thường, trả tiền bảo hiểm khi xảy ra sự kiện bảo hiểm theo thoả thuận trong hợp đồng bảo hiểm đã được hai bên kí kết?", "opts": ["Bảo hiểm y tế.", "Bảo hiểm thất nghiệp.", "Bảo hiểm thương mại.", "Bảo hiểm xã hội."], "ans": "C"}, {"id": "7", "q": "Một trong những thước đo để đánh giá mức tăng trưởng kinh tế của một quốc gia đó là dựa vào", "opts": ["chỉ số giảm nghèo đa chiều.", "tổng hàng hóa xuất khẩu.", "tổng thu nhập quốc dân.", "chỉ số phát triển bền vững."], "ans": "C"}, {"id": "8", "q": "Quá trình liên kết, hợp tác giữa hai quốc gia với nhau dựa trên nguyên tắc bình đẳng, cùng có lợi, tôn trọng độc lập chủ quyền của nhau là biểu hiện của hình thức hợp tác quốc tế ở cấp độ", "opts": ["toàn cầu.", "khu vực.", "song phương.", "toàn diện."], "ans": "C"}, {"id": "9", "q": "Việc Nhà nước có chính sách hỗ trợ gạo từ nguồn ngân sách nhà nước cho nhân dân các vùng khó khăn dịp Tết nguyên đán là thực hiện chính sách an sinh xã hội nào dưới đây?", "opts": ["Chính sách hỗ trợ bảo hiểm.", "Chính sách trợ giúp xã hội.", "Chính sách trợ giúp việc làm.", "Chính sách hỗ trợ thu nhập."], "ans": "B"}, {"id": "10", "q": "Việc chủ thể kinh doanh xác định những nhiệm vụ cụ thể mà doanh nghiệp phải hoàn thành, những kết quả cần đạt được trong những khoảng thời gian nhất định là thực hiện bước nào trong quá trình lập kế hoạch kinh doanh?", "opts": ["Xác định mục tiêu kinh doanh.", "Đánh giá các cơ hội trong kinh doanh.", "Phân tích các điều kiện để kinh doanh.", "Xác định ý tưởng kinh doanh."], "ans": "A"}, {"id": "11", "q": "Chính sách an sinh xã hội không có vai trò nào dưới đây đối với đối tượng được hưởng?", "opts": ["Phòng ngừa biến cố.", "Ngăn ngừa rủi ro.", "Khắc phục rủi ro.", "Quản lý xã hội."], "ans": "D"}, {"id": "12", "q": "Đối với sự phát triển kinh tế xã hội, chính sách an sinh xã hội có vai trò nào dưới đây?", "opts": ["Khắc phục rủi ro gặp phải.", "Giải quyết các vấn đề xã hội.", "Nâng cao chất lượng đời sống.", "Nâng cao vị thế của cá nhân."], "ans": "C"}, {"id": "13", "q": "Nội dung nào dưới đây không thể hiện mục đích của việc lập kế hoạch kinh doanh?", "opts": ["Xác định mục tiêu kinh doanh.", "Đưa ra phương hướng thực hiện.", "Xác định chiến lược thị trường.", "Đưa ra thời gian thành công."], "ans": "D"}, {"id": "14", "q": "Khi doanh nghiệp tham gia các hoạt động thiện nguyện góp phần cho sự phát triển của cộng đồng là thực hiện trách nhiệm xã hội ở hình thức nào dưới đây?", "opts": ["Trách nhiệm trung thực.", "Trách nhiệm nhân văn.", "Trách nhiệm pháp lí.", "Trách nhiệm kinh tế."], "ans": "B"}, {"id": "15", "q": "Nội dung nào dưới đây không thể hiện vai trò của bảo hiểm đối với sự phát triển kinh tế - xã hội?", "opts": ["Huy động vốn dài hạn.", "Thúc đẩy tín dụng đen.", "Ổn định tài chính cá nhân.", "Giảm lao động thất nghiệp."], "ans": "B"}, {"id": "16", "q": "Thực hiện tốt trách nhiệm xã hội sẽ đem lại lợi ích nào dưới đây đối với doanh nghiệp?", "opts": ["Xây dựng thương hiệu tích cực.", "Giảm khả năng cạnh tranh.", "Được nhà nước hỗ trợ thuế.", "Thúc đẩy nguy cơ phá sản."], "ans": "A"}, {"id": "17", "q": "Nhận định nào dưới đây là không đúng khi nói về ý nghĩa của việc lập kế hoạch kinh doanh?", "opts": ["Giúp doanh nghiệp đạt được mục tiêu kinh doanh.", "Tăng lợi nhuận kinh doanh ngay lập tức.", "Tăng khả năng huy động vốn cho doanh nghiệp.", "Duy trì thị trường và xây dựng quan hệ tốt với khách hàng."], "ans": "B"}, {"id": "18", "q": "Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp đối với xã hội?", "opts": ["Giúp ổn định cuộc sống cộng đồng.", "Tăng lợi thế cạnh tranh cho doanh nghiệp.", "Góp phần bảo vệ môi trường sống.", "Hỗ trợ giải quyết những khó khăn của cộng đồng."], "ans": "B"}, {"id": "19", "q": "Trách nhiệm xã hội của doanh nghiệp là toàn bộ trách nhiệm bắt buộc và tự nguyện mà doanh nghiệp thực hiện đối với", "opts": ["cá nhân.", "gia đình.", "xã hội.", "địa phương."], "ans": "C"}, {"id": "20", "q": "Yếu tố nào dưới đây là chỉ tiêu của phát triển kinh tế?", "opts": ["Mức sống bình dân.", "Tiến bộ xã hội.", "Cơ cấu dòng tiền.", "Tăng trưởng dân số."], "ans": "B"}, {"id": "21", "q": "Khi tham gia vào quá trình hội nhập kinh tế quốc tế, hình thức hội nhập song phương là quá trình liên kết và hợp tác giữa", "opts": ["bốn quốc gia.", "nhiều quốc gia.", "ba quốc gia.", "hai quốc gia."], "ans": "D"}, {"id": "22", "q": "Nhà nước có chính sách để hỗ trợ đẩy mạnh xuất khẩu lao động là góp phần thực hiện chính sách an sinh xã hội nào dưới đây?", "opts": ["Chính sách hỗ trợ thu nhập.", "Chính sách trợ giúp xã hội.", "Chính sách bảo hiểm xã hội.", "Chính sách giải quyết việc làm."], "ans": "D"}, {"id": "23", "q": "Nội dung nào dưới đây không thể hiện vai trò và tác dụng to lớn của hội nhập kinh tế quốc tế đối với mỗi quốc gia?", "opts": ["Thu hút vốn đầu tư.", "Mở rộng thị trường.", "Mở rộng biên giới.", "Tạo nhiều việc làm."], "ans": "C"}, {"id": "24", "q": "Đối với mỗi quốc gia, chính sách an sinh xã hội có vai trò như thế nào đối với Nhà nước?", "opts": ["Thủ đoạn chính trị.", "Chính sách tiền tệ.", "Phương tiện điều hành.", "Công cụ quản lý."], "ans": "D"}, {"id": "25", "q": "Khi lập kế hoạch kinh doanh, bước nào sau đây chủ thể kinh doanh cần đánh giá sự phù hợp của sản phẩm, dịch vụ kinh doanh, khách hàng, đối thủ cạnh tranh, điểm mạnh, điểm yếu so với đối thủ cạnh tranh?", "opts": ["Xác định mục tiêu kinh doanh.", "Đánh giá cơ hội, rủi ro và biện pháp xử lí.", "Phân tích điều kiện thực hiện ý tưởng.", "Xác định chiến lược kinh doanh."], "ans": "C"}, {"id": "26", "q": "Theo quy định của pháp luật, khi tiến hành kinh doanh, mọi doanh nghiệp đều phải thực hiện nghĩa vụ tuân thủ pháp luật về môi trường là thực hiện trách nhiệm xã hội của doanh nghiệp ở hình thức nào dưới đây?", "opts": ["Trách nhiệm kinh tế.", "Trách nhiệm pháp lý.", "Trách nhiệm kinh doanh.", "Trách nhiệm từ thiện."], "ans": "B"}, {"id": "27", "q": "Bước khởi đầu trong việc lập kế hoạch kinh doanh là các chủ thể phải xác định được", "opts": ["ý tưởng kinh doanh.", "chiến lược kinh doanh.", "các rủi ro gặp phải.", "mục tiêu kinh doanh."], "ans": "A"}, {"id": "28", "q": "Loại hình bảo hiểm nào dưới đây nhằm bù đắp một phần thu nhập, hỗ trợ học nghề, duy trì và tìm kiếm việc làm cho người lao động khi bị mất việc làm trên cơ sở đóng góp vào quỹ bảo hiểm theo quy định?", "opts": ["Bảo hiểm y tế.", "Bảo hiểm con người.", "Bảo hiểm thất nghiệp.", "Bảo hiểm xã hội."], "ans": "C"}, {"id": "29", "q": "Nhận thấy tỉnh B có nhu cầu lớn về các sản phẩm gỗ nhân tạo do có nhiều khu công nghiệp lớn chuẩn bị đi vào hoạt động. Công ty A đã quyết định lên kế hoạch mở rộng thị trường sang tỉnh B. Công ty A đã phân tích các điều kiện kinh doanh ở nội dung nào dưới đây?", "opts": ["Sản phẩm.", "Thị trường.", "Tài chính.", "Khách hàng."], "ans": "B"}, {"id": "30", "q": "Nội dung nào dưới đây không thể hiện ý nghĩa của việc thực hiện trách nhiệm xã hội của doanh nghiệp?", "opts": ["Bảo vệ môi trường sống.", "Tránh rủi ro và khủng hoảng.", "Gây thiệt hại người tiêu dùng.", "Tăng năng suất lao động."], "ans": "C"}], tf: [{"id": "1", "passage": "Sau khi gia nhập WTO nền kinh tế Việt Nam đã có những thay đổi mạnh mẽ. Hội nhập kinh tế đã tạo ra cơ hội lớn cho Việt Nam trong việc thu hút đầu tư và phát triển các ngành kinh tế. Trong năm 2023, GDP của Việt Nam đạt khoảng 4.000 tỷ đô la Mỹ, với mức tăng trưởng 6,5% so với năm trước. Đặc biệt, xuất khẩu hàng hóa của Việt Nam đã đạt gần 400 tỷ đô la Mỹ, trong đó mặt hàng công nghệ thông tin và điện tử chiếm tỷ trọng lớn. Tuy nhiên, một số doanh nghiệp vẫn phải đối mặt với thách thức về chất lượng sản phẩm và tuân thủ quy định quốc tế.", "items": [{"label": "a", "text": "Gia nhập WTO là biểu hiện của hình thức hội nhập toàn cầu.", "ans": true}, {"label": "b", "text": "Xuất khẩu hàng hóa của Việt Nam đạt gần 400 tỷ đô la Mỹ là phù hợp với dịch vụ thu ngoại tệ.", "ans": false}, {"label": "c", "text": "GDP tăng trưởng cao, xuất khẩu đạt tỷ trọng lớn có nguyên nhân từ chính sách hội nhập kinh tế của Việt Nam.", "ans": true}, {"label": "d", "text": "Năm 2023, GDP của Việt Nam tăng thêm khoảng 4.000 tỷ đô la Mỹ tương ứng với mức tăng 6,5%.", "ans": false}]}, {"id": "2", "passage": "Sau khi gia nhập WTO nền kinh tế Việt Nam đã có những thay đổi mạnh mẽ. Hội nhập kinh tế đã tạo ra cơ hội lớn cho Việt Nam trong việc thu hút đầu tư và phát triển các ngành kinh tế. Trong năm 2023, GDP của Việt Nam đạt khoảng 4.000 tỷ đô la Mỹ, với mức tăng trưởng 6,5% so với năm trước. Đặc biệt, xuất khẩu hàng hóa của Việt Nam đã đạt gần 400 tỷ đô la Mỹ, trong đó mặt hàng công nghệ thông tin và điện tử chiếm tỷ trọng lớn. Tuy nhiên, một số doanh nghiệp vẫn phải đối mặt với thách thức về chất lượng sản phẩm và tuân thủ quy định quốc tế.", "items": [{"label": "a", "text": "Gia nhập WTO là biểu hiện của hình thức hội nhập khu vực.", "ans": false}, {"label": "b", "text": "Xuất khẩu hàng hóa của Việt Nam đạt gần 400 tỷ đô la Mỹ là phù hợp với hoạt động đầu tư quốc tế.", "ans": false}, {"label": "c", "text": "GDP tăng trưởng cao, xuất khẩu đạt tỷ trọng lớn có nguyên nhân từ chính sách hội nhập kinh tế của Việt Nam.", "ans": true}, {"label": "d", "text": "Năm 2023, GDP của Việt Nam tăng 6,5% tương ứng với mức tăng khoảng 4.000 tỷ đô la Mỹ.", "ans": false}]}, {"id": "3", "passage": "Sau 10 năm gắn bó, chị M bị công ty X sa thải vì không đáp ứng được yêu cầu về chuyên môn, số tiền trợ cấp nghỉ việc của công ty và tiền hưởng bảo hiểm thất nghiệp giúp chị tạm thời ổn định cuộc sống. Nhận thấy nhu cầu giúp việc gia đình ngày càng tăng, chị cùng một số người bạn nghỉ việc cùng công ty đã thành lập mô hình cung cấp dịch vụ giúp việc gia đình. Vì được trả lương cao, làm việc linh hoạt nên nhiều công nhân trong công ty đã tranh thủ thời gian nghỉ việc để làm thêm cho chị M. Nhiều gia đình sau khi sử dụng các dịch vụ do chị M cung cấp đã rất hài lòng vì vừa tiết kiệm lại chủ động trong thời gian nên đã từ bỏ thuê người giúp việc gia đình để sử dụng dịch vụ giúp việc theo giờ.", "items": [{"label": "a", "text": "Chị M được hưởng trợ cấp thôi việc từ công ty X vừa thể hiện trách nhiệm kinh tế vừa thể hiện trách nhiệm pháp lý của doanh nghiệp.", "ans": true}, {"label": "b", "text": "Sau 10 năm đóng bảo hiểm xã hội ngoài trợ cấp thất nghiệp chị M đủ điều kiện hưởng trợ cấp hưu trí hàng tháng.", "ans": false}, {"label": "c", "text": "Việc chị M cung cấp dịch vụ giúp việc với mức giá hợp lý, đảm bảo chất lượng và sự hài lòng của khách hàng thể hiện trách nhiệm đạo đức của doanh nghiệp.", "ans": true}, {"label": "d", "text": "Chị M xác định ý tưởng kinh doanh đó là loại hình dịch vụ giúp việc theo giờ.", "ans": true}]}, {"id": "4", "passage": "Sau 10 năm gắn bó, chị M bị công ty X sa thải vì không đáp ứng được yêu cầu về chuyên môn, số tiền trợ cấp nghỉ việc của công ty và tiền hưởng bảo hiểm thất nghiệp giúp chị tạm thời ổn định cuộc sống. Nhận thấy nhu cầu giúp việc gia đình ngày càng tăng, chị cùng một số người bạn nghỉ việc cùng công ty đã thành lập mô hình cung cấp dịch vụ giúp việc gia đình. Vì được trả lương cao, làm việc linh hoạt nên nhiều công nhân trong công ty đã tranh thủ thời gian nghỉ việc để làm thêm cho chị M. Nhiều gia đình sau khi sử dụng các dịch vụ do chị M cung cấp đã rất hài lòng vì vừa tiết kiệm lại chủ động trong thời gian nên đã từ bỏ thuê người giúp việc gia đình để sử dụng dịch vụ giúp việc theo giờ.", "items": [{"label": "a", "text": "Công ty X có trách nhiệm chi trả trợ cấp thôi việc cho chị M vì chị đã gắn bó với công ty được 10 năm.", "ans": true}, {"label": "b", "text": "Với 10 năm tham gia bảo hiểm xã hội, chị M chỉ được nhận trợ cấp thất nghiệp, chưa đủ điều kiện hưởng chế độ hưu trí.", "ans": true}, {"label": "c", "text": "Việc chị M thành lập mô hình dịch vụ giúp việc gia đình để đáp ứng nhu cầu của khách hàng và tạo thu nhập cho người lao động thể hiện trách nhiệm kinh tế của doanh nghiệp.", "ans": true}, {"label": "d", "text": "Đánh giá đúng nhu cầu của thị trường về dịch vụ giúp việc theo giờ là bước xác định chiến lược kinh doanh của chị M.", "ans": false}]}, {"id": "5", "passage": "Với mục đích có thêm thu nhập để giúp đỡ bố mẹ và trang trải chi phí học tập. Nhóm sinh viên của trường đại học X đã góp vốn khởi nghiệp bằng hình thức mở quán café với đối tượng khách hàng chính là các bạn sinh viên. Khi đi vào hoạt động, do không tìm được nguồn hàng chất lượng tốt với giá ưu đãi, thiếu kinh nghiệm trong việc quản lý kinh doanh và chiến lược tiếp thị bán hàng chưa phù hợp nên quán đã không cạnh tranh được với những quán cafe xung quanh. Chi phí thuê mặt bằng ngày càng tăng vì vậy các bạn đã đi đến quyết định đóng cửa và thanh lý hợp đồng. Sau khi giải thể một số bạn đã chủ động đi làm thuê cho một số quán café khác để lấy tiền trả nợ và duy trì việc học cũng như lấy kinh nghiệm để sau này có thể khởi nghiệp theo hướng khác.", "items": [{"label": "a", "text": "Các bạn sinh viên đã xác định mục tiêu kinh doanh là khởi nghiệp mở quán café.", "ans": false}, {"label": "b", "text": "Việc xác định đối tượng khách hàng chính là các bạn sinh viên thể hiện bước phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "ans": true}, {"label": "c", "text": "Chưa phân tích đúng điều kiện thực hiện ý tưởng kinh doanh và chưa có chiến lược kinh doanh bài bản là nguyên nhân dẫn đến việc kinh doanh thất bại.", "ans": true}, {"label": "d", "text": "Để thu hút khách hàng và tăng doanh thu, nhóm sinh viên có thể quảng cáo chất lượng cà phê cao hơn thực tế nhằm tạo lợi thế cạnh tranh với các quán khác.", "ans": false}]}, {"id": "6", "passage": "Với mục đích có thêm thu nhập để giúp đỡ bố mẹ và trang trải chi phí học tập. Nhóm sinh viên của trường đại học X đã góp vốn khởi nghiệp bằng hình thức mở quán café với đối tượng khách hàng chính là các bạn sinh viên. Khi đi vào hoạt động, do không tìm được nguồn hàng chất lượng tốt với giá ưu đãi, thiếu kinh nghiệm trong việc quản lý kinh doanh và chiến lược tiếp thị bán hàng chưa phù hợp nên quán đã không cạnh tranh được với những quán cafe xung quanh. Chi phí thuê mặt bằng ngày càng tăng vì vậy các bạn đã đi đến quyết định đóng cửa và thanh lý hợp đồng. Sau khi giải thể một số bạn đã chủ động đi làm thuê cho một số quán café khác để lấy tiền trả nợ và duy trì việc học cũng như lấy kinh nghiệm để sau này có thể khởi nghiệp theo hướng khác.", "items": [{"label": "a", "text": "Thông qua việc khởi nghiệp để có thêm thu nhập giúp bố mẹ và trang trải chi phí học tập là bước phân tích các điều kiện thực hiện ý tưởng kinh doanh.", "ans": false}, {"label": "b", "text": "Chỉ hướng tới đối tượng sinh viên khi tiến hành kinh doanh là chưa phân tích đầy đủ các điều kiện thực hiện ý tưởng kinh doanh.", "ans": true}, {"label": "c", "text": "Nguyên nhân thất bại của nhóm các bạn sinh viên bắt nguồn từ việc thiếu vốn để duy trì quán và cạnh tranh với các đối thủ.", "ans": false}, {"label": "d", "text": "Khi quán cà phê gặp khó khăn và phải đóng cửa, nhóm sinh viên vẫn cần có trách nhiệm thanh toán tiền thuê mặt bằng theo thỏa thuận và giải quyết các nghĩa vụ với đối tác.", "ans": true}]}, {"id": "7", "passage": "Công ty Y do bà H làm giám đốc hoạt động trong lĩnh vực sản xuất thực phẩm hữu cơ, ngoài việc nâng cao chất lượng hướng tới cung cấp các sản phẩm an toàn cho sức khỏe người tiêu dùng, Ban lãnh đạo công ty luôn chú trọng đến phúc lợi của nhân viên thông qua việc tổ chức các khóa đào tạo kỹ năng và chăm sóc sức khỏe cho người lao động. Năm 2023, để nâng cao chất lượng sản phẩm và mở rộng thị trường, công ty đã đầu tư 2 tỷ đồng vào việc xây dựng nhà máy mới áp dụng công nghệ tiên tiến trong sản xuất. Nhờ đó doanh thu của công ty tăng trưởng mạnh mẽ, thị trường ngày càng được mở rộng. Đầu năm 2024, bà H quyết định huy động vốn từ các nhà đầu tư bên ngoài để mở rộng quy mô sản xuất, chuyển đổi công ty thành công ty cổ phần nhằm thu hút thêm nguồn lực tài chính.", "items": [{"label": "a", "text": "Sản xuất các sản phẩm an toàn cho sức khỏe người tiêu dùng vừa là trách nhiệm xã hội vừa là chiến lược kinh doanh của công ty Y.", "ans": true}, {"label": "b", "text": "Việc tổ chức các khóa đào tạo kỹ năng cho công nhân là trách nhiệm nhân văn của doanh nghiệp.", "ans": false}, {"label": "c", "text": "Đầu tư công nghệ để nâng cao chất lượng sản phẩm là trách nhiệm pháp lý của doanh nghiệp.", "ans": false}, {"label": "d", "text": "Bà H quyết định huy động vốn từ các nhà đầu tư bên ngoài để mở rộng công ty là bước xác định chiến lược kinh doanh của công ty.", "ans": true}]}, {"id": "8", "passage": "Công ty Y do bà H làm giám đốc hoạt động trong lĩnh vực sản xuất thực phẩm hữu cơ, ngoài việc nâng cao chất lượng hướng tới cung cấp các sản phẩm an toàn cho sức khỏe người tiêu dùng, Ban lãnh đạo công ty luôn chú trọng đến phúc lợi của nhân viên thông qua việc tổ chức các khóa đào tạo kỹ năng và chăm sóc sức khỏe cho người lao động. Năm 2023, để nâng cao chất lượng sản phẩm và mở rộng thị trường, công ty đã đầu tư 2 tỷ đồng vào việc xây dựng nhà máy mới áp dụng công nghệ tiên tiến trong sản xuất. Nhờ đó doanh thu của công ty tăng trưởng mạnh mẽ, thị trường ngày càng được mở rộng. Đầu năm 2024, bà H quyết định huy động vốn từ các nhà đầu tư bên ngoài để mở rộng quy mô sản xuất, chuyển đổi công ty thành công ty cổ phần nhằm thu hút thêm nguồn lực tài chính.", "items": [{"label": "a", "text": "Sản xuất các sản phẩm an toàn cho sức khỏe người tiêu dùng vừa thể hiện trách nhiệm kinh tế của doanh nghiệp vừa là bước xác định chiến lược kinh doanh của công ty Y.", "ans": true}, {"label": "b", "text": "Việc chú trọng chăm sóc sức khỏe cho người lao động là trách nhiệm nhân văn của doanh nghiệp.", "ans": false}, {"label": "c", "text": "Đầu tư công nghệ để nâng cao chất lượng sản phẩm là trách nhiệm pháp lý của doanh nghiệp.", "ans": false}, {"label": "d", "text": "Bà H quyết định chuyển đổi công ty thành công ty cổ phần nhằm thu hút thêm nguồn lực tài chính là bước xác định chiến lược kinh doanh của công ty.", "ans": true}]}] }
+};
+
+let currentSubject = 'sinh';
+let currentMode = 'practice'; // 'practice' or 'exam'
+let filterWrong = false;
+let submitted = false;
+let answers = { sinh: { mc: {}, tf: {} }, su: { mc: {}, tf: {} }, gdkt: { mc: {}, tf: {} } };
+
+let timerInterval = null;
+let seconds = 0;
+
+function startTimer() {
+  clearInterval(timerInterval);
+  const timerBox = document.getElementById('timerBox');
+  timerBox.classList.remove('warn');
+  if (currentMode === 'practice') {
+    seconds = 0;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => { seconds++; updateTimerDisplay(); }, 1000);
+  } else {
+    seconds = DATA[currentSubject].examMinutes * 60;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      if (submitted) { clearInterval(timerInterval); return; }
+      seconds--;
+      if (seconds <= 300) timerBox.classList.add('warn');
+      if (seconds <= 0) { seconds = 0; updateTimerDisplay(); submitExam(); return; }
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const s = String(seconds % 60).padStart(2, '0');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+}
+
+function switchSubject(subj) {
+  currentSubject = subj;
+  filterWrong = false;
+  submitted = false;
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['sinh', 'su', 'gdkt'][i] === subj);
+  });
+  document.getElementById('btnFilterWrong').classList.remove('btn-active');
+  document.getElementById('scoreBanner').classList.remove('show');
+  startTimer();
+  render();
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  submitted = false;
+  filterWrong = false;
+  document.getElementById('btnPractice').classList.toggle('btn-active', mode === 'practice');
+  document.getElementById('btnExam').classList.toggle('btn-active', mode === 'exam');
+  document.getElementById('btnSubmit').style.display = mode === 'exam' ? 'inline-block' : 'none';
+  document.getElementById('btnFilterWrong').classList.remove('btn-active');
+  document.getElementById('scoreBanner').classList.remove('show');
+  startTimer();
+  render();
+}
+
+function toggleFilterWrong() {
+  filterWrong = !filterWrong;
+  document.getElementById('btnFilterWrong').classList.toggle('btn-active', filterWrong);
+  render();
+}
+
+function resetCurrent() {
+  answers[currentSubject] = { mc: {}, tf: {} };
+  submitted = false;
+  filterWrong = false;
+  document.getElementById('btnFilterWrong').classList.remove('btn-active');
+  document.getElementById('scoreBanner').classList.remove('show');
+  startTimer();
+  render();
+}
+
+function selectMC(id, letter) {
+  if (currentMode === 'exam' && submitted) return;
+  answers[currentSubject].mc[id] = letter;
+  render();
+}
+
+function selectTF(qid, idx, val) {
+  if (currentMode === 'exam' && submitted) return;
+  if (!answers[currentSubject].tf[qid]) answers[currentSubject].tf[qid] = {};
+  answers[currentSubject].tf[qid][idx] = val;
+  render();
+}
+
+function submitExam() {
+  submitted = true;
+  clearInterval(timerInterval);
+  const subj = DATA[currentSubject];
+  const ans = answers[currentSubject];
+
+  let mcCorrect = 0;
+  subj.mc.forEach(q => { if (ans.mc[q.id] === q.ans) mcCorrect++; });
+
+  let score = 0;
+  let detailText = '';
+  if (currentSubject === 'gdkt') {
+    const mcScore = (mcCorrect / subj.mc.length) * 6.0;
+    let tfScore = 0;
+    const ptsMap = [0, 0.1, 0.25, 0.5, 1.0];
+    let tfItemsRight = 0;
+    subj.tf.forEach(q => {
+      let right = 0;
+      q.items.forEach((it, idx) => {
+        if (ans.tf[q.id] && ans.tf[q.id][idx] === it.ans) right++;
+      });
+      tfItemsRight += right;
+      tfScore += ptsMap[right];
+    });
+    // Scale 8 TF questions (max 8đ) to 4.0đ OR keep exact Bộ GD&ĐT rule (here normalized clearly)
+    const tfScaled = (tfScore / 8.0) * 4.0;
+    score = mcScore + tfScaled;
+    detailText = `Phần I: ${mcCorrect}/${subj.mc.length} câu đúng (${mcScore.toFixed(2)}đ) | Phần II Đ/S: đúng ${tfItemsRight}/32 ý (điểm thô ${tfScore.toFixed(2)}/8 → quy đổi ${tfScaled.toFixed(2)}/4đ)`;
+  } else {
+    score = (mcCorrect / subj.mc.length) * 10.0;
+    detailText = `Đúng ${mcCorrect}/${subj.mc.length} câu`;
+  }
+
+  document.getElementById('scoreDetail').textContent = detailText;
+  document.getElementById('scoreBig').textContent = `${score.toFixed(2)} / 10`;
+  document.getElementById('scoreBanner').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function render() {
+  const subj = DATA[currentSubject];
+  const ans = answers[currentSubject];
+  const showFeedback = (currentMode === 'practice') || (currentMode === 'exam' && submitted);
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+
+  let mcAnswered = 0;
+  let mcHtml = '';
+  subj.mc.forEach(q => {
+    const picked = ans.mc[q.id];
+    if (picked) mcAnswered++;
+    const isWrong = picked && picked !== q.ans;
+    if (filterWrong && !isWrong) return;
+
+    let cardClass = 'q-card';
+    if (showFeedback && picked) cardClass += (picked === q.ans ? ' correct-card' : ' wrong-card');
+
+    mcHtml += `<div class="${cardClass}">
+      <div class="q-header"><span class="q-num">Câu ${q.id}:</span> ${q.q}</div>
+      <div class="opts">`;
+    q.opts.forEach((opt, i) => {
+      const l = letters[i];
+      let cls = 'opt-btn';
+      if (picked === l) cls += ' selected';
+      if (showFeedback && picked) {
+        if (l === q.ans) cls += ' is-correct';
+        else if (picked === l && l !== q.ans) cls += ' is-wrong';
+      }
+      mcHtml += `<button class="${cls}" onclick="selectMC('${q.id}','${l}')">
+        <span class="opt-label">${l}.</span><span>${opt}</span>
+      </button>`;
+    });
+    mcHtml += `</div></div>`;
+  });
+
+  if (subj.tf.length > 0) {
+    html += `<div class="section-title">PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (${subj.mc.length} câu)</div>`;
+  }
+  html += mcHtml || `<div class="q-card" style="color:var(--muted);">Không có câu sai nào để lọc.</div>`;
+
+  let tfAnswered = 0;
+  if (subj.tf.length > 0) {
+    let tfHtml = `<div class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (${subj.tf.length} câu)</div>`;
+    subj.tf.forEach(q => {
+      const qAns = ans.tf[q.id] || {};
+      const hasAnyWrong = q.items.some((it, idx) => qAns[idx] !== undefined && qAns[idx] !== it.ans);
+      if (filterWrong && !hasAnyWrong) return;
+
+      tfHtml += `<div class="q-card">
+        <div class="q-header"><span class="q-num">Câu ${q.id}:</span> Đọc đoạn thông tin sau và chọn Đúng/Sai cho từng ý:</div>
+        <div class="passage">${q.passage}</div>`;
+      q.items.forEach((it, idx) => {
+        const picked = qAns[idx];
+        if (picked !== undefined) tfAnswered++;
+        let tCls = 'tf-btn', fCls = 'tf-btn', fb = '';
+        if (picked === true) tCls += ' selected';
+        if (picked === false) fCls += ' selected';
+        if (showFeedback && picked !== undefined) {
+          const isOk = picked === it.ans;
+          if (it.ans === true) tCls += ' is-correct'; else fCls += ' is-correct';
+          if (!isOk) { if (picked === true) tCls += ' is-wrong'; else fCls += ' is-wrong'; }
+          fb = `<div class="tf-feedback ${isOk ? 'ok' : 'no'}">${isOk ? '✓ Chính xác' : '✗ Sai — Đáp án đúng: ' + (it.ans ? 'Đúng' : 'Sai')}</div>`;
+        }
+        tfHtml += `<div class="tf-item">
+          <div class="tf-text"><strong>${it.label})</strong> ${it.text}</div>
+          <div class="tf-btns">
+            <button class="${tCls}" onclick="selectTF('${q.id}',${idx},true)">Đúng</button>
+            <button class="${fCls}" onclick="selectTF('${q.id}',${idx},false)">Sai</button>
+          </div>
+          ${fb}
+        </div>`;
+      });
+      tfHtml += `</div>`;
+    });
+    html += tfHtml;
+  }
+
+  document.getElementById('quizContent').innerHTML = html;
+  const totalLabel = subj.tf.length > 0
+    ? `Đã làm: ${mcAnswered}/${subj.mc.length} câu TN • ${tfAnswered}/${subj.tf.length*4} ý Đ/S`
+    : `Đã làm: ${mcAnswered}/${subj.mc.length} câu`;
+  document.getElementById('progressText').textContent = totalLabel;
+}
+
+startTimer();
+render();
+</script>
+</body>
+</html>
